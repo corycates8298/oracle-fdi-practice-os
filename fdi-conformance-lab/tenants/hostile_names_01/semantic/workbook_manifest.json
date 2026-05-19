@@ -1,0 +1,8 @@
+{
+  "workbook_name": "hostile_names_01_dashboard",
+  "datasets": [
+    "FACT_POLICY_DIM",
+    "DIM_REVENUE_FACT",
+    "ARCHIVE_CURRENT"
+  ]
+}

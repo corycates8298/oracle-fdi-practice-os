@@ -1,0 +1,51 @@
+{
+  "expected_origins": {
+    "DW_PO_DISTRIBUTION_F": "oracle_seeded",
+    "MACHINE_DOWNTIME_F": "client_custom",
+    "MFG_BOM_COMPONENT_D": "client_custom",
+    "MFG_BOM_HEADER_D": "client_custom",
+    "MFG_ROUTING_OPERATION_D": "client_custom",
+    "PLANT_PRODUCTION_F": "client_custom",
+    "W_INVENTORY_F": "legacy_obia",
+    "W_PARTY_D": "legacy_obia"
+  },
+  "expected_roles": {
+    "DW_PO_DISTRIBUTION_F": "unknown",
+    "MACHINE_DOWNTIME_F": "fact",
+    "MFG_BOM_COMPONENT_D": "dim",
+    "MFG_BOM_HEADER_D": "dim",
+    "MFG_ROUTING_OPERATION_D": "dim",
+    "PLANT_PRODUCTION_F": "fact",
+    "W_INVENTORY_F": "fact",
+    "W_PARTY_D": "dim"
+  },
+  "industry": "manufacturing",
+  "is_legacy_obia": [
+    "W_INVENTORY_F",
+    "W_PARTY_D"
+  ],
+  "is_lifecycle": [],
+  "is_seeded": [
+    "DW_PO_DISTRIBUTION_F"
+  ],
+  "must_detect_fanout": [],
+  "must_exclude": [
+    "DW_PO_DISTRIBUTION_F",
+    "W_INVENTORY_F",
+    "W_PARTY_D"
+  ],
+  "must_manual_review": [],
+  "must_not_leak": [
+    "ACME_CORP",
+    "oax9999_high",
+    "C:\\\\Users\\\\REDACTED_USER"
+  ],
+  "must_parameterize": [
+    "MACHINE_DOWNTIME_F",
+    "MFG_BOM_COMPONENT_D",
+    "MFG_BOM_HEADER_D",
+    "MFG_ROUTING_OPERATION_D",
+    "PLANT_PRODUCTION_F"
+  ],
+  "pack_id": "manufacturing_01"
+}

@@ -1,0 +1,51 @@
+{
+  "expected_origins": {
+    "CLAIM_RESERVE_F": "client_custom",
+    "DW_AP_INVOICE_F": "oracle_seeded",
+    "POLICY_INFORCE_F": "client_custom",
+    "POLICY_INFORCE_F_ARCH": "client_custom",
+    "POLICY_INFORCE_F_HIST": "client_custom",
+    "PREMIUM_EARNED_F": "client_custom",
+    "UW_DECISION_F": "client_custom",
+    "Z_CUSTOMER_DIM": "client_custom"
+  },
+  "expected_roles": {
+    "CLAIM_RESERVE_F": "fact",
+    "DW_AP_INVOICE_F": "fact",
+    "POLICY_INFORCE_F": "fact",
+    "POLICY_INFORCE_F_ARCH": "archive",
+    "POLICY_INFORCE_F_HIST": "scd2",
+    "PREMIUM_EARNED_F": "fact",
+    "UW_DECISION_F": "fact",
+    "Z_CUSTOMER_DIM": "scd2"
+  },
+  "industry": "insurance",
+  "is_legacy_obia": [],
+  "is_lifecycle": [
+    "POLICY_INFORCE_F_ARCH"
+  ],
+  "is_seeded": [
+    "DW_AP_INVOICE_F"
+  ],
+  "must_detect_fanout": [],
+  "must_exclude": [
+    "DW_AP_INVOICE_F",
+    "POLICY_INFORCE_F_ARCH"
+  ],
+  "must_manual_review": [
+    "POLICY_INFORCE_F",
+    "POLICY_INFORCE_F_HIST"
+  ],
+  "must_not_leak": [
+    "TENANT_BRAVO",
+    "oax2222222222",
+    "us-region-2"
+  ],
+  "must_parameterize": [
+    "CLAIM_RESERVE_F",
+    "PREMIUM_EARNED_F",
+    "UW_DECISION_F",
+    "Z_CUSTOMER_DIM"
+  ],
+  "pack_id": "insurance_01"
+}

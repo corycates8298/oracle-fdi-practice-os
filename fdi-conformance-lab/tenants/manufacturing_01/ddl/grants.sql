@@ -1,0 +1,3 @@
+-- Per-tenant grants — drives RBAC discovery
+GRANT SELECT ON MFG_BOM_HEADER_D TO "OAX$OAC";
+GRANT SELECT ON PLANT_PRODUCTION_F TO "OAX$OAC";

@@ -1,0 +1,1 @@
+-- Per-tenant grants — drives RBAC discovery

@@ -1,0 +1,3 @@
+table_name,grantee,privilege
+MFG_BOM_HEADER_D,OAX$OAC,SELECT
+PLANT_PRODUCTION_F,OAX$OAC,SELECT

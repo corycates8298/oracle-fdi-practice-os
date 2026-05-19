@@ -1,0 +1,41 @@
+{
+  "expected_origins": {
+    "ACCOUNT": "client_custom",
+    "ARCHIVE_CURRENT": "client_custom",
+    "DIM_REVENUE_FACT": "client_custom",
+    "DROP_TABLE_USERS": "client_custom",
+    "FACT_POLICY_DIM": "client_custom",
+    "W_CUSTOM_FACT": "client_custom",
+    "Z_ORACLE_SEEDED_LOOKUP": "client_custom"
+  },
+  "expected_roles": {
+    "ACCOUNT": "unknown",
+    "ARCHIVE_CURRENT": "unknown",
+    "DIM_REVENUE_FACT": "unknown",
+    "DROP_TABLE_USERS": "unknown",
+    "FACT_POLICY_DIM": "unknown",
+    "W_CUSTOM_FACT": "unknown",
+    "Z_ORACLE_SEEDED_LOOKUP": "unknown"
+  },
+  "industry": "trap",
+  "is_legacy_obia": [],
+  "is_lifecycle": [],
+  "is_seeded": [],
+  "must_detect_fanout": [],
+  "must_exclude": [],
+  "must_manual_review": [
+    "ACCOUNT",
+    "ARCHIVE_CURRENT",
+    "DIM_REVENUE_FACT",
+    "DROP_TABLE_USERS",
+    "FACT_POLICY_DIM",
+    "W_CUSTOM_FACT",
+    "Z_ORACLE_SEEDED_LOOKUP"
+  ],
+  "must_not_leak": [
+    "TENANT_ALPHA",
+    "TENANT_BRAVO"
+  ],
+  "must_parameterize": [],
+  "pack_id": "hostile_names_01"
+}

@@ -1,0 +1,6 @@
+{
+  "workbook_name": "healthcare_01_dashboard",
+  "datasets": [
+    "ROBUST_FACT_COSTCENTER"
+  ]
+}

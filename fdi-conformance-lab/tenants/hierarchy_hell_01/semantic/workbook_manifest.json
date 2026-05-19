@@ -1,0 +1,8 @@
+{
+  "workbook_name": "hierarchy_hell_01_dashboard",
+  "datasets": [
+    "COST_CENTER_DH_CLOSURE",
+    "COST_CENTER_DH_LEVEL",
+    "FACT_COSTCENTER_2COL"
+  ]
+}

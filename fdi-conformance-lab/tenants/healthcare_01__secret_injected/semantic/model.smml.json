@@ -1,0 +1,11 @@
+{
+  "subject_area_name": "healthcare_01_subject_area",
+  "logical_tables": [
+    "ROBUST_FACT_COSTCENTER",
+    "COST_CENTER_DH",
+    "PRACTICE_EPIC_DICT",
+    "EPBCS_PRCT_BASE",
+    "FAKE_FACT_COSTCENTER"
+  ],
+  "joins": []
+}

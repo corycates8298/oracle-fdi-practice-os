@@ -1,0 +1,69 @@
+parameters:
+  schema_owner:
+    type: string
+    description: Oracle schema where physical DDL is applied
+    example: OAX_USER
+    required: true
+    validation:
+      pattern: "^[A-Z][A-Z0-9_]*$"
+      max_length: 30
+
+  oac_role_name:
+    type: string
+    description: Role granted SELECT on dim/closure tables
+    example: OAX$OAC
+    required: true
+
+  dc_role_name:
+    type: string
+    description: Data Conversion role
+    example: OAX$DC
+    required: true
+
+  dw_role_name:
+    type: string
+    description: Data Warehouse role
+    example: OAX$DW
+    required: true
+
+  infra_role_name:
+    type: string
+    description: Infrastructure role
+    example: OAX$INFRA
+    required: true
+
+  security_role_name:
+    type: string
+    description: Security role
+    example: OAX$SECURITY
+    required: true
+
+  source_dh_view:
+    type: string
+    description: Fully-qualified source view for Practice EPIC Current hierarchy
+    example: OAX_USER.WCV_DW_COST_CENTER_DH
+    required: true
+    validation:
+      kind: db-object-must-exist
+      object_type: VIEW
+
+  source_dh_gsw_view:
+    type: string
+    description: Fully-qualified source view for Practice EPIC GSW hierarchy
+    example: OAX_USER.WCV_DW_COST_CENTER_DH_GSW
+    required: true
+    validation:
+      kind: db-object-must-exist
+      object_type: VIEW
+
+  hierarchy_version_filter_current:
+    type: string
+    description: HIERARCHY_VERSION_NAME value for Current
+    default: "Practice EPIC Current"
+    required: false
+
+  hierarchy_version_filter_gsw:
+    type: string
+    description: HIERARCHY_VERSION_NAME value for GSW
+    default: "Practice EPIC GSW"
+    required: false

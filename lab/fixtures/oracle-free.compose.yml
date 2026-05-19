@@ -1,0 +1,55 @@
+# Oracle Database Free 23ai — local dev fixture for FDI Practice OS.
+#
+# Use this when DuckDB's SIM_ONLY status is insufficient (e.g. you're
+# validating Oracle DDL syntax, PL/SQL packages, sequence/trigger behavior,
+# DBMS_METADATA output, NULL handling, or RBAC). DuckDB gets you fast
+# iteration; this gets you Oracle-truth.
+#
+# Image: gvenzl/oracle-free:23-slim
+#   - Community-maintained, multi-arch (linux/amd64, linux/arm64).
+#   - No Oracle SSO login required (Oracle's own image needs it).
+#   - Same RDBMS as the licensed Free Edition (Apache 2.0 wrapper only).
+#   - 23ai includes BOOLEAN, JSON Relational Duality, vector types — closer
+#     to what your real FDI ADW tenant supports than 21c XE.
+#
+# Deploy locations:
+#   - Mac with Docker Desktop/OrbStack:  docker compose -f oracle-free.compose.yml up -d
+#   - Monster (Tailscale 100.66.205.88): see fixtures/up_on_monster.sh
+#   - MSI (Tailscale 100.125.100.99):    same script with --host msi
+#
+# After it's up, point your scanner at:
+#   --connector oracle --connect 'OAX_USER/AdminPass123@//<host>:1521/FREEPDB1' --sqlcl-path /Users/REDACTED/tools/sqlcl/bin/sql
+#
+# (FREEPDB1 is the default pluggable DB in Oracle Free 23ai.)
+
+services:
+  oracle-free:
+    image: gvenzl/oracle-free:23-slim
+    container_name: fdi-practice-oracle-free
+    restart: unless-stopped
+    ports:
+      - "1521:1521"                # SQL*Net listener
+      - "5500:5500"                # EM Express (browser admin)
+    environment:
+      # CDB SYS/SYSTEM password
+      ORACLE_PASSWORD: AdminSys2026
+      # First-boot creates this app user with quota on USERS tablespace
+      # in the default FREEPDB1 (which already ships with the image — do NOT
+      # set ORACLE_DATABASE=FREEPDB1, that triggers ORA-65012 "already exists").
+      APP_USER: OAX_USER
+      APP_USER_PASSWORD: AdminPass123
+    volumes:
+      - oracle-free-data:/opt/oracle/oradata
+      # Drop seed SQL here — gvenzl/oracle-free auto-runs *.sql in this dir
+      # on first boot only.
+      - ./seed_oracle.sql:/container-entrypoint-initdb.d/01-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 20
+      start_period: 120s         # First boot creates the DB — slow (~2-5 min)
+
+volumes:
+  oracle-free-data:
+    name: fdi-practice-oracle-free-data

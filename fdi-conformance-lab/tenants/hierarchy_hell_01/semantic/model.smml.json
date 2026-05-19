@@ -1,0 +1,12 @@
+{
+  "subject_area_name": "hierarchy_hell_01_subject_area",
+  "logical_tables": [
+    "COST_CENTER_DH_CLOSURE",
+    "COST_CENTER_DH_LEVEL",
+    "FACT_COSTCENTER_2COL",
+    "FACT_COSTCENTER_1COL_FANOUT",
+    "PARENT_CHILD_HIER",
+    "COST_CENTER_DH_PADDED"
+  ],
+  "joins": []
+}

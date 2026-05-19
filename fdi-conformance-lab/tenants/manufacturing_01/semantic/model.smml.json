@@ -1,0 +1,13 @@
+{
+  "subject_area_name": "manufacturing_01_subject_area",
+  "logical_tables": [
+    "W_INVENTORY_F",
+    "W_PARTY_D",
+    "MFG_BOM_HEADER_D",
+    "MFG_BOM_COMPONENT_D",
+    "MFG_ROUTING_OPERATION_D",
+    "PLANT_PRODUCTION_F",
+    "MACHINE_DOWNTIME_F"
+  ],
+  "joins": []
+}

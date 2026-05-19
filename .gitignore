@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated certification artifacts (re-emitted by every certify.py run)
+harness/certificates/
+fdi-conformance-lab/certificates/
+fdi-conformance-lab/results/
+
+# Local DuckDB simulator state
+fdi-conformance-lab/simulator/*.duckdb
+*.duckdb-wal
+*.duckdb-shm
+
+# pytest cache
+.pytest_cache/
+
+# Editor / OS
+.DS_Store
+*.swp
+*~

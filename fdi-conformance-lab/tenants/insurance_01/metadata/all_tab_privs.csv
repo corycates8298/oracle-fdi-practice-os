@@ -1,0 +1,2 @@
+table_name,grantee,privilege
+POLICY_INFORCE_F,OAX$OAC,SELECT

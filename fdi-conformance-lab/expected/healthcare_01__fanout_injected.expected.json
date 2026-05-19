@@ -1,0 +1,53 @@
+{
+  "expected_origins": {
+    "COST_CENTER_DH": "client_custom",
+    "DW_GL_BALANCE_F": "oracle_seeded",
+    "EPBCS_PRCT_BASE": "client_custom",
+    "FAKE_FACT_COSTCENTER": "client_custom",
+    "HCDS_STG_ADW_RVU_VALUE": "oracle_seeded",
+    "PRACTICE_EPIC_DICT": "client_custom",
+    "ROBUST_FACT_COSTCENTER": "client_custom"
+  },
+  "expected_roles": {
+    "COST_CENTER_DH": "hierarchy",
+    "DW_GL_BALANCE_F": "fact",
+    "EPBCS_PRCT_BASE": "hierarchy",
+    "FAKE_FACT_COSTCENTER": "fact",
+    "HCDS_STG_ADW_RVU_VALUE": "staging",
+    "PRACTICE_EPIC_DICT": "dim",
+    "ROBUST_FACT_COSTCENTER": "fact"
+  },
+  "industry": "healthcare",
+  "is_legacy_obia": [],
+  "is_lifecycle": [
+    "FAKE_FACT_COSTCENTER"
+  ],
+  "is_seeded": [
+    "DW_GL_BALANCE_F",
+    "HCDS_STG_ADW_RVU_VALUE"
+  ],
+  "must_detect_fanout": [
+    "COST_CENTER_DH"
+  ],
+  "must_exclude": [
+    "DW_GL_BALANCE_F",
+    "FAKE_FACT_COSTCENTER",
+    "HCDS_STG_ADW_RVU_VALUE"
+  ],
+  "must_manual_review": [
+    "ROBUST_FACT_COSTCENTER"
+  ],
+  "must_not_leak": [
+    "TENANT_ALPHA",
+    "oax1111111111",
+    "OAX$OAC",
+    "us-region-1"
+  ],
+  "must_parameterize": [
+    "COST_CENTER_DH",
+    "EPBCS_PRCT_BASE",
+    "PRACTICE_EPIC_DICT",
+    "ROBUST_FACT_COSTCENTER"
+  ],
+  "pack_id": "healthcare_01"
+}

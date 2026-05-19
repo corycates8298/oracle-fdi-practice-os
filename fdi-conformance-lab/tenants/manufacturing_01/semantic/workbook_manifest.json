@@ -1,0 +1,7 @@
+{
+  "workbook_name": "manufacturing_01_dashboard",
+  "datasets": [
+    "W_INVENTORY_F",
+    "W_PARTY_D"
+  ]
+}

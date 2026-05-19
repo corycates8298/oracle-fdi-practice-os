@@ -1,0 +1,13 @@
+{
+  "subject_area_name": "hostile_names_01_subject_area",
+  "logical_tables": [
+    "FACT_POLICY_DIM",
+    "DIM_REVENUE_FACT",
+    "ARCHIVE_CURRENT",
+    "W_CUSTOM_FACT",
+    "Z_ORACLE_SEEDED_LOOKUP",
+    "ACCOUNT",
+    "DROP_TABLE_USERS"
+  ],
+  "joins": []
+}

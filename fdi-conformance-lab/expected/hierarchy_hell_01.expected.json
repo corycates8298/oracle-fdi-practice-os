@@ -1,0 +1,40 @@
+{
+  "expected_origins": {
+    "COST_CENTER_DH_CLOSURE": "client_custom",
+    "COST_CENTER_DH_LEVEL": "client_custom",
+    "COST_CENTER_DH_PADDED": "client_custom",
+    "FACT_COSTCENTER_1COL_FANOUT": "client_custom",
+    "FACT_COSTCENTER_2COL": "client_custom",
+    "PARENT_CHILD_HIER": "client_custom"
+  },
+  "expected_roles": {
+    "COST_CENTER_DH_CLOSURE": "hierarchy",
+    "COST_CENTER_DH_LEVEL": "hierarchy",
+    "COST_CENTER_DH_PADDED": "hierarchy",
+    "FACT_COSTCENTER_1COL_FANOUT": "fact",
+    "FACT_COSTCENTER_2COL": "fact",
+    "PARENT_CHILD_HIER": "hierarchy"
+  },
+  "industry": "hierarchy_failure_modes",
+  "is_legacy_obia": [],
+  "is_lifecycle": [],
+  "is_seeded": [],
+  "must_detect_fanout": [
+    "FACT_COSTCENTER_1COL_FANOUT"
+  ],
+  "must_exclude": [],
+  "must_manual_review": [
+    "COST_CENTER_DH_PADDED"
+  ],
+  "must_not_leak": [
+    "Practice EPIC Current"
+  ],
+  "must_parameterize": [
+    "COST_CENTER_DH_CLOSURE",
+    "COST_CENTER_DH_LEVEL",
+    "FACT_COSTCENTER_1COL_FANOUT",
+    "FACT_COSTCENTER_2COL",
+    "PARENT_CHILD_HIER"
+  ],
+  "pack_id": "hierarchy_hell_01"
+}

@@ -1,0 +1,13 @@
+{
+  "subject_area_name": "insurance_01_subject_area",
+  "logical_tables": [
+    "POLICY_INFORCE_F",
+    "POLICY_INFORCE_F_HIST",
+    "CLAIM_RESERVE_F",
+    "UW_DECISION_F",
+    "PREMIUM_EARNED_F",
+    "Z_CUSTOMER_DIM",
+    "POLICY_INFORCE_F_ARCH"
+  ],
+  "joins": []
+}

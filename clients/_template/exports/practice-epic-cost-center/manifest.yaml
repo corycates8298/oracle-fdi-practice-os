@@ -1,0 +1,59 @@
+template:
+  id: practice-epic-cost-center
+  name: Practice EPIC Cost Center (Multi-Hierarchy)
+  version: 1.2.0
+  authored_by: Alithya FDI Practice
+  authored_at: "2026-05-18"
+  description: |
+    Practice EPIC cost-center dimension with:
+    - Closure-table hierarchy (COST_CENTER_MASTER + HIERARCHY_RELATIONSHIPS)
+    - Multi-version support (Current, GSW, Base) via HIERARCHY_VERSION_NAME
+    - Bridge from raw fact codes to Practice EPIC level via SUBSTR(_,1,3)
+    - 3 OAC dimensions wired to ROBUST_FACT_COSTCENTER
+    First template extracted from Tenant Alpha engagement (executed DB-side 2026-05-10).
+
+fdi_compatibility:
+  min: "26.A"
+  max: "27.B"
+
+depends_on: []
+
+validated_on:
+  - tenant: oax1111111111 (tenant_alpha)
+    fdi_version: 26.B
+    validated_at: 2026-05-10
+    test_pass_rate: "100%"
+
+parameters:
+  - schema_owner
+  - oac_role_name
+  - dc_role_name
+  - dw_role_name
+  - infra_role_name
+  - security_role_name
+  - source_dh_view
+  - source_dh_gsw_view
+  - hierarchy_version_filter_current
+  - hierarchy_version_filter_gsw
+
+artifacts:
+  - kind: physical-ddl
+    file: physical-ddl/001_cost_center_master.sql
+    requires: []
+  - kind: physical-ddl
+    file: physical-ddl/002_hierarchy_relationships.sql
+    requires: [physical-ddl/001_cost_center_master.sql]
+  - kind: physical-ddl
+    file: physical-ddl/003_robust_fact_costcenter.sql
+    requires: [physical-ddl/001_cost_center_master.sql]
+  - kind: grants
+    file: grants/grants.sql
+    requires:
+      - physical-ddl/001_cost_center_master.sql
+      - physical-ddl/002_hierarchy_relationships.sql
+      - physical-ddl/003_robust_fact_costcenter.sql
+
+validation:
+  - kind: row-count
+    file: tests/validation.sql
+    expected_min: 271

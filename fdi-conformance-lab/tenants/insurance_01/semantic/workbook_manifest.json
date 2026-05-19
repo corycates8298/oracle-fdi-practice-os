@@ -1,0 +1,7 @@
+{
+  "workbook_name": "insurance_01_dashboard",
+  "datasets": [
+    "POLICY_INFORCE_F",
+    "POLICY_INFORCE_F_HIST"
+  ]
+}
