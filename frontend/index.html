@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>FDI Practice OS — Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<script src="deck-stage.js"></script>
+<style>
+  :root {
+    /* type scale */
+    --type-display: 168px;
+    --type-mega:    132px;
+    --type-title:   76px;
+    --type-subtitle:48px;
+    --type-lead:    34px;
+    --type-body:    28px;
+    --type-small:   24px;
+    --type-meta:    24px;
+
+    /* spacing */
+    --pad-top: 96px;
+    --pad-bottom: 88px;
+    --pad-x: 112px;
+    --gap-title: 56px;
+    --gap-item: 32px;
+
+    /* color — warm near-black + cream */
+    --bg:        oklch(0.155 0.012 60);
+    --bg-deep:   oklch(0.115 0.012 60);
+    --bg-card:   oklch(0.205 0.013 60);
+    --rule:      oklch(0.32 0.012 60);
+    --rule-soft: oklch(0.245 0.012 60);
+    --mute:      oklch(0.58 0.012 60);
+    --text:      oklch(0.92 0.018 80);
+    --display:   oklch(0.97 0.018 80);
+    --amber:     oklch(0.78 0.16 75);
+    --green:     oklch(0.78 0.15 145);
+    --red:       oklch(0.66 0.20 25);
+
+    --serif: "Newsreader", "Source Serif 4", Georgia, serif;
+    --mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  html, body { margin: 0; background: #000; color: var(--text); font-family: var(--serif); }
+
+  /* deck-stage absolute-positions every slot child, so each <section> is a full 1920×1080 board */
+  deck-stage section {
+    box-sizing: border-box;
+    background: var(--bg);
+    color: var(--text);
+    padding: var(--pad-top) var(--pad-x) var(--pad-bottom) var(--pad-x);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* corner crop marks + persistent meta strip across every slide */
+  .crop { position: absolute; width: 22px; height: 22px; border-color: var(--rule); border-style: solid; border-width: 0; }
+  .crop.tl { top: 36px; left: 36px; border-top-width: 1px; border-left-width: 1px; }
+  .crop.tr { top: 36px; right: 36px; border-top-width: 1px; border-right-width: 1px; }
+  .crop.bl { bottom: 36px; left: 36px; border-bottom-width: 1px; border-left-width: 1px; }
+  .crop.br { bottom: 36px; right: 36px; border-bottom-width: 1px; border-right-width: 1px; }
+
+  .meta-strip {
+    position: absolute;
+    top: 40px; left: var(--pad-x); right: var(--pad-x);
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--mono);
+    font-size: var(--type-meta);
+    color: var(--mute);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .meta-strip .left  { display: flex; gap: 28px; }
+  .meta-strip .right { display: flex; gap: 28px; }
+  .meta-strip .dot { color: var(--rule); }
+
+  /* common pieces */
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: var(--type-meta);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .eyebrow.mute { color: var(--mute); }
+
+  h1, h2, h3 { margin: 0; font-weight: 500; color: var(--display); letter-spacing: -0.01em; line-height: 1.02; text-wrap: balance; }
+  h1 { font-size: var(--type-title); }
+  h2 { font-size: var(--type-subtitle); }
+  p  { margin: 0; line-height: 1.4; text-wrap: pretty; }
+  .lead { font-size: var(--type-lead); line-height: 1.32; color: var(--text); max-width: 1450px; }
+  .body { font-size: var(--type-body); line-height: 1.45; color: var(--text); }
+  .small { font-size: var(--type-small); color: var(--mute); }
+  .mono { font-family: var(--mono); }
+
+  .rule { height: 1px; background: var(--rule); width: 100%; }
+
+  /* stamp — used for tags like SIM_ONLY, CERTIFIED, v1.1.0 */
+  .stamp {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: var(--type-small);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 10px 18px;
+    border: 1px solid currentColor;
+    color: var(--amber);
+  }
+  .stamp.green { color: var(--green); }
+  .stamp.red   { color: var(--red); }
+  .stamp.mute  { color: var(--mute); }
+
+  /* layout helpers */
+  .stack { display: flex; flex-direction: column; }
+  .row   { display: flex; }
+  .grow  { flex: 1; }
+
+  /* SLIDE 01 — cover */
+  .s-cover { background: var(--bg-deep); }
+  .s-cover .lockup {
+    position: absolute; left: var(--pad-x); top: 230px; right: var(--pad-x);
+  }
+  .s-cover .product {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: var(--type-display);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    color: var(--display);
+  }
+  .s-cover .product em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--amber);
+  }
+  .s-cover .tagline {
+    margin-top: 80px;
+    font-size: var(--type-subtitle);
+    max-width: 1500px;
+    line-height: 1.18;
+    color: var(--text);
+    font-weight: 400;
+  }
+  .s-cover .grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, var(--rule-soft) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--rule-soft) 1px, transparent 1px);
+    background-size: 80px 80px;
+    background-position: -1px -1px;
+    opacity: 0.55;
+    mask-image: radial-gradient(ellipse 1100px 720px at 30% 60%, #000 35%, transparent 78%);
+  }
+  .s-cover .author {
+    position: absolute; left: var(--pad-x); bottom: 80px;
+    display: flex; gap: 80px; align-items: baseline;
+    font-family: var(--mono);
+    font-size: var(--type-small);
+    letter-spacing: 0.06em;
+    color: var(--mute);
+  }
+  .s-cover .author strong { color: var(--text); font-weight: 500; }
+
+  /* SLIDE 02 — origin quote */
+  .s-quote .pull {
+    margin-top: 50px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 76px;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: var(--display);
+    max-width: 1700px;
+  }
+  .s-quote .pull::before { content: "“"; color: var(--amber); }
+  .s-quote .pull::after  { content: "”"; color: var(--amber); }
+  .s-quote .attribution {
+    margin-top: 64px;
+    font-family: var(--mono);
+    font-size: var(--type-small);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  .s-quote .reading {
+    position: absolute;
+    right: var(--pad-x);
+    bottom: 96px;
+    width: 760px;
+    color: var(--text);
+    font-size: var(--type-body);
+    line-height: 1.4;
+    border-left: 1px solid var(--rule);
+    padding-left: 32px;
+  }
+  .s-quote .reading .label {
+    font-family: var(--mono); font-size: var(--type-small);
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber);
+    display: block; margin-bottom: 18px;
+  }
+
+  /* SLIDE 03 — problem */
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 56px;
+    margin-top: var(--gap-title);
+  }
+  .three-col .cell { border-top: 1px solid var(--rule); padding-top: 28px; }
+  .three-col .cell .num {
+    font-family: var(--mono); font-size: var(--type-small);
+    color: var(--amber); letter-spacing: 0.16em;
+  }
+  .three-col .cell h3 {
+    font-size: 44px; margin-top: 18px; margin-bottom: 22px; color: var(--display); font-weight: 500; line-height: 1.08;
+  }
+  .three-col .cell p { font-size: var(--type-body); line-height: 1.4; color: var(--text); }
+
+  /* SLIDE 04 — thesis (big statement) */
+  .s-thesis h2 {
+    font-size: 96px; line-height: 1.05;
+    font-weight: 400; color: var(--display);
+    max-width: 1660px;
+    margin-top: 80px;
+    letter-spacing: -0.012em;
+  }
+  .s-thesis h2 em { color: var(--amber); font-style: italic; font-weight: 500; }
+  .s-thesis .sub {
+    margin-top: 64px; max-width: 1500px;
+    color: var(--text); font-size: var(--type-lead); line-height: 1.35;
+  }
+
+  /* SLIDE 05 — definition */
+  .define {
+    display: grid; grid-template-columns: 280px 1fr;
+    gap: 64px;
+    margin-top: var(--gap-title);
+  }
+  .define .label {
+    font-family: var(--mono); font-size: var(--type-small);
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber);
+    border-top: 1px solid var(--amber); padding-top: 22px;
+  }
+  .define .body-text {
+    font-size: 40px; line-height: 1.32; color: var(--display); font-weight: 400;
+    border-top: 1px solid var(--rule); padding-top: 22px; max-width: 1450px;
+  }
+  .define .body-text em { color: var(--amber); font-style: italic; }
+  .define .body-text .mono-tag {
+    font-family: var(--mono); font-size: 28px; color: var(--amber); letter-spacing: 0.04em;
+  }
+
+  /* SLIDE 06 — 3-layer classifier */
+  .pipeline {
+    margin-top: 40px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .pipeline .layer {
+    border: 1px solid var(--rule);
+    padding: 22px 36px;
+    display: grid;
+    grid-template-columns: 84px 340px 1fr 210px;
+    align-items: center;
+    gap: 36px;
+    background: var(--bg-card);
+  }
+  .pipeline .layer .n {
+    font-family: var(--mono); font-size: 52px; color: var(--amber); line-height: 1; font-weight: 500;
+  }
+  .pipeline .layer .name {
+    font-size: 32px; color: var(--display); font-weight: 500; line-height: 1.1;
+  }
+  .pipeline .layer .name .sub {
+    display: block; font-family: var(--mono); font-size: var(--type-small);
+    color: var(--mute); margin-top: 8px; text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .pipeline .layer .desc { font-size: 25px; color: var(--text); line-height: 1.36; }
+  .pipeline .layer .signal {
+    font-family: var(--mono); font-size: var(--type-small); color: var(--mute);
+    text-align: right; line-height: 1.5;
+  }
+  .pipeline .arrow {
+    align-self: center;
+    color: var(--rule);
+    text-align: center;
+    font-family: var(--mono);
+    font-size: var(--type-small);
+    letter-spacing: 0.18em;
+  }
+  .pipeline .arrow::after { content: "↓ everything still unresolved"; color: var(--mute); }
+
+  /* SLIDE 07 — ladder */
+  .ladder { margin-top: 36px; display: grid; grid-template-columns: 1fr 460px; gap: 80px; }
+  .ladder .rungs { display: flex; flex-direction: column; }
+  .ladder .rung {
+    display: grid; grid-template-columns: 70px 1fr auto;
+    padding: 8px 0; align-items: center;
+    border-bottom: 1px solid var(--rule-soft);
+    font-family: var(--mono);
+    font-size: 24px;
+    color: var(--text);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  .ladder .rung .n   { color: var(--mute); }
+  .ladder .rung .name { letter-spacing: 0.04em; }
+  .ladder .rung.you {
+    color: var(--amber);
+    background: linear-gradient(to right, oklch(0.78 0.16 75 / 0.10), transparent 80%);
+  }
+  .ladder .rung.you .n { color: var(--amber); font-weight: 600; }
+  .ladder .rung.target { color: var(--green); }
+  .ladder .rung.target .n { color: var(--green); }
+  .ladder .rung .tag { font-size: 24px; color: var(--mute); letter-spacing: 0.12em; text-transform: uppercase; }
+  .ladder .rung.you .tag { color: var(--amber); }
+  .ladder .rung.target .tag { color: var(--green); }
+  .ladder .commentary {
+    border-left: 1px solid var(--rule);
+    padding-left: 40px;
+    display: flex; flex-direction: column; gap: 32px;
+  }
+  .ladder .commentary .blurb { font-size: var(--type-body); line-height: 1.4; color: var(--text); }
+  .ladder .commentary .blurb em { color: var(--amber); font-style: italic; }
+  .ladder .commentary .rule-card {
+    border: 1px solid var(--amber);
+    padding: 22px 26px;
+    color: var(--amber);
+    font-family: var(--mono);
+    font-size: var(--type-small);
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+  }
+
+  /* SLIDE 08 — conformance lab */
+  .lab-grid {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 18px;
+  }
+  .lab-grid .suite {
+    border: 1px solid var(--rule);
+    padding: 22px 26px;
+    background: var(--bg-card);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .lab-grid .suite .tag-row { display: flex; gap: 10px; align-items: center; flex-wrap: nowrap; }
+  .lab-grid .suite .ix { font-family: var(--mono); color: var(--amber); font-size: var(--type-small); letter-spacing: 0.06em; white-space: nowrap; }
+  .lab-grid .suite .pip {
+    width: 10px; height: 10px; border-radius: 50%; background: var(--green);
+    box-shadow: 0 0 12px oklch(0.78 0.15 145 / 0.6);
+  }
+  .lab-grid .suite .pip.warn { background: var(--amber); box-shadow: 0 0 12px oklch(0.78 0.16 75 / 0.6); }
+  .lab-grid .suite h3 { font-size: 26px; color: var(--display); font-weight: 500; line-height: 1.1; }
+  .lab-grid .suite p { font-size: var(--type-small); color: var(--text); line-height: 1.36; }
+
+  /* SLIDE 09 — unboxing title */
+  .s-unbox h1 {
+    font-size: 156px;
+    line-height: 0.94;
+    letter-spacing: -0.025em;
+    margin-top: 96px;
+  }
+  .s-unbox h1 em { font-style: italic; color: var(--amber); }
+  .s-unbox .legend {
+    margin-top: 80px;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 36px;
+    border-top: 1px solid var(--rule); padding-top: 30px;
+  }
+  .s-unbox .legend .item .k {
+    font-family: var(--mono); font-size: var(--type-small);
+    letter-spacing: 0.14em; color: var(--amber); text-transform: uppercase;
+  }
+  .s-unbox .legend .item .v {
+    margin-top: 14px;
+    font-size: 30px; color: var(--display); line-height: 1.18;
+  }
+
+  /* MODULE slides — uniform layout */
+  .module {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    margin-top: 36px;
+  }
+  .module > * { min-width: 0; }
+  .module .left { display: flex; flex-direction: column; gap: 22px; }
+  .module .module-no {
+    font-family: var(--mono); color: var(--amber); font-size: var(--type-small);
+    letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .module .title { font-size: 56px; color: var(--display); line-height: 1.06; font-weight: 500; letter-spacing: -0.012em; }
+  .module .title em { color: var(--amber); font-style: italic; }
+  .module .blurb { font-size: 26px; color: var(--text); line-height: 1.4; max-width: 720px; }
+  .module .bullets {
+    margin-top: 6px; display: flex; flex-direction: column; gap: 14px;
+    border-top: 1px solid var(--rule); padding-top: 20px;
+  }
+  .module .bullets .b { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: baseline; }
+  .module .bullets .b .x { font-family: var(--mono); color: var(--amber); font-size: var(--type-small); }
+  .module .bullets .b .t { font-size: 25px; color: var(--text); line-height: 1.38; }
+
+  .module .artifact {
+    border: 1px solid var(--rule);
+    background: var(--bg-card);
+    padding: 32px;
+    display: flex; flex-direction: column; gap: 16px;
+    position: relative;
+    min-width: 0;
+  }
+  .module .artifact .artifact-label {
+    position: absolute; top: -13px; left: 28px;
+    background: var(--bg);
+    padding: 0 16px;
+    font-family: var(--mono); font-size: var(--type-small);
+    color: var(--mute); letter-spacing: 0.16em; text-transform: uppercase;
+  }
+
+  /* CLI block (Module 1) */
+  .cli {
+    font-family: var(--mono); font-size: 24px; line-height: 1.5;
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+  .cli .prompt { color: var(--amber); }
+  .cli .comment { color: var(--mute); }
+  .cli .ok { color: var(--green); }
+  .cli .arg { color: oklch(0.85 0.06 240); }
+
+  /* Proof pack grid (Module 2) */
+  .pack-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: var(--type-small);
+  }
+  .pack-grid .file {
+    border: 1px solid var(--rule);
+    padding: 12px 14px;
+    display: flex; gap: 12px; align-items: baseline;
+    background: var(--bg);
+    min-width: 0;
+  }
+  .pack-grid .file .i { color: var(--amber); flex-shrink: 0; }
+  .pack-grid .file .n { color: var(--text); letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Certificate (Module 3) */
+  .cert {
+    font-family: var(--mono);
+    color: var(--text);
+    line-height: 1.5;
+    font-size: 24px;
+  }
+  .cert .head { color: var(--green); font-size: 26px; letter-spacing: 0.04em; margin-bottom: 18px; }
+  .cert .row { display: grid; grid-template-columns: 1fr auto; gap: 24px; padding: 8px 0; border-bottom: 1px dashed var(--rule-soft); align-items: baseline; }
+  .cert .row .k { color: var(--mute); }
+  .cert .row .v { color: var(--text); text-align: right; }
+  .cert .row .v.green { color: var(--green); }
+  .cert .row .v.amber { color: var(--amber); }
+  .cert .seal {
+    margin-top: 24px;
+    border: 1px solid var(--green);
+    color: var(--green);
+    padding: 14px 20px;
+    text-align: center;
+    letter-spacing: 0.12em;
+    font-size: var(--type-small);
+  }
+
+  /* Fixture table (Module 4) */
+  .fixture-table {
+    width: 100%; border-collapse: collapse;
+    font-family: var(--mono); font-size: var(--type-small);
+    color: var(--text);
+  }
+  .fixture-table th, .fixture-table td {
+    text-align: left; padding: 14px 16px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .fixture-table th {
+    font-weight: 400; color: var(--amber);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    border-bottom: 1px solid var(--rule);
+  }
+  .fixture-table td .ex { color: var(--mute); }
+
+  /* Honesty (Module 5) */
+  .honest-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    font-family: var(--mono);
+  }
+  .honest-grid .h {
+    border: 1px solid var(--rule);
+    padding: 22px;
+    background: var(--bg);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .honest-grid .h .stamp-row { display: flex; gap: 10px; }
+  .honest-grid .h .stamp-row .stamp { font-size: 24px; padding: 6px 12px; }
+  .honest-grid .h .copy { font-size: var(--type-small); color: var(--text); line-height: 1.4; font-family: var(--serif); }
+
+  /* OUTCOMES slide */
+  .outcomes {
+    margin-top: var(--gap-title);
+    display: grid; grid-template-columns: 1fr 80px 1fr; gap: 40px;
+    align-items: stretch;
+  }
+  .outcomes .col {
+    border: 1px solid var(--rule);
+    padding: 48px 52px;
+    background: var(--bg-card);
+    display: flex; flex-direction: column; gap: 28px;
+  }
+  .outcomes .col.before { background: var(--bg); }
+  .outcomes .col .k {
+    font-family: var(--mono); font-size: var(--type-small);
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--mute);
+  }
+  .outcomes .col.after .k { color: var(--amber); }
+  .outcomes .col .big {
+    font-size: 88px; line-height: 1; color: var(--display); font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .outcomes .col.after .big { color: var(--amber); }
+  .outcomes .col .label-row {
+    display: flex; flex-direction: column; gap: 14px;
+    padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: var(--type-body); color: var(--text); line-height: 1.42;
+  }
+  .outcomes .col .label-row p { display: flex; gap: 16px; align-items: baseline; }
+  .outcomes .col .label-row p::before {
+    content: "—"; color: var(--mute); font-family: var(--mono);
+  }
+  .outcomes .arrow-col {
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); color: var(--amber); font-size: 32px; letter-spacing: 0.12em;
+  }
+
+  /* PURCHASE channels */
+  .channels {
+    margin-top: var(--gap-title);
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px;
+  }
+  .channels .chan {
+    border: 1px solid var(--rule);
+    padding: 48px 40px 40px 40px;
+    background: var(--bg-card);
+    display: flex; flex-direction: column; gap: 22px;
+    position: relative;
+  }
+  .channels .chan.feature {
+    background: var(--bg);
+    border: 1px solid var(--amber);
+  }
+  .channels .chan .label {
+    font-family: var(--mono); font-size: var(--type-small);
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--mute);
+  }
+  .channels .chan.feature .label { color: var(--amber); }
+  .channels .chan h3 {
+    font-size: 52px; line-height: 1.05; color: var(--display); font-weight: 500; letter-spacing: -0.01em;
+  }
+  .channels .chan .price {
+    font-size: 64px; color: var(--display); font-weight: 500; line-height: 1; letter-spacing: -0.02em;
+    margin-top: 8px;
+  }
+  .channels .chan .price .unit {
+    font-size: 24px; color: var(--mute); font-family: var(--mono); letter-spacing: 0.08em;
+    margin-left: 10px;
+  }
+  .channels .chan .includes {
+    border-top: 1px solid var(--rule-soft); padding-top: 22px;
+    display: flex; flex-direction: column; gap: 14px;
+    font-size: var(--type-small); color: var(--text); line-height: 1.4;
+    font-family: var(--mono);
+  }
+  .channels .chan .includes .i { display: grid; grid-template-columns: 18px 1fr; gap: 12px; }
+  .channels .chan .includes .i .c { color: var(--green); }
+  .channels .chan .cta {
+    margin-top: 14px;
+    font-family: var(--mono); font-size: var(--type-small);
+    color: var(--text); letter-spacing: 0.12em; text-transform: uppercase;
+    border-top: 1px solid var(--rule);
+    padding-top: 18px;
+  }
+  .channels .chan.feature .cta { color: var(--amber); }
+
+  /* CLOSE slide */
+  .s-close .close-line {
+    font-family: var(--serif); font-size: 124px; line-height: 1.0;
+    color: var(--display); font-weight: 400; letter-spacing: -0.02em;
+    margin-top: 120px; max-width: 1500px;
+  }
+  .s-close .close-line em { color: var(--amber); font-style: italic; }
+  .s-close .contact {
+    position: absolute; bottom: 100px; left: var(--pad-x); right: var(--pad-x);
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 60px;
+    border-top: 1px solid var(--rule); padding-top: 30px;
+    font-family: var(--mono); font-size: var(--type-small);
+  }
+  .s-close .contact .k { color: var(--amber); letter-spacing: 0.16em; text-transform: uppercase; }
+  .s-close .contact .v { color: var(--text); margin-top: 12px; font-size: 30px; letter-spacing: 0.02em; }
+
+  /* SECTION DIVIDER style — for the unboxing title slide */
+  .s-unbox { background: var(--bg-deep); }
+  .s-cover, .s-unbox, .s-close { background: var(--bg-deep); }
+
+  /* number rail for module slides */
+  .module-rail { display: none; }
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- ───────────────── 01 / COVER ───────────────── -->
+  <section data-label="01 Cover" class="s-cover">
+    <div class="grid-bg"></div>
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left">
+        <span>FDI Practice OS</span>
+        <span class="dot">·</span>
+        <span>v1.1.0</span>
+        <span class="dot">·</span>
+        <span>2026-05-19</span>
+      </div>
+      <div class="right">
+        <span>Field Pitch · 01 / 17</span>
+      </div>
+    </div>
+
+    <div class="lockup">
+      <div class="eyebrow">An operating system for Oracle FDI engagements</div>
+      <div class="product" style="margin-top: 40px;">FDI<br/>Practice <em>OS</em></div>
+      <div class="tagline">
+        The proof-first templating system that turns a tenant scan into a re-deployable engagement —
+        and refuses to claim what it cannot prove.
+      </div>
+    </div>
+
+    <div class="author">
+      <div><span class="k">Authored by</span><br/><strong style="font-size: 30px;">Cory Cates</strong></div>
+      <div><span class="k">Audience</span><br/><strong style="font-size: 30px;">FDI / OAC practice leaders</strong></div>
+      <div><span class="k">Distribution</span><br/><strong style="font-size: 30px;">Upwork · In-person · Online</strong></div>
+    </div>
+  </section>
+
+  <!-- ───────────────── 02 / ORIGIN ───────────────── -->
+  <section data-label="02 Origin" class="s-quote">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>02 / Origin</span><span class="dot">·</span><span>Design constraint</span></div>
+      <div class="right"><span>2026-05-18 · Slack DM</span></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top: 70px;">The one note that re-architected the tool</div>
+
+    <div class="pull">
+      i see ur still using tables alithyas client use. not everyone has same structure.
+    </div>
+    <div class="attribution">— YC, 2026-05-18 · 11:47 PM</div>
+
+    <div class="reading">
+      <span class="label">What we changed</span>
+      Burned the static catalog as the source of truth. Replaced it with a three-layer
+      adaptive system: catalog bootstrap → corpus learner → Claude adjudicator.
+      The developer's prior exposure no longer constrains what the tool can handle.
+    </div>
+  </section>
+
+  <!-- ───────────────── 03 / PROBLEM ───────────────── -->
+  <section data-label="03 Problem">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>03 / Problem</span></div>
+      <div class="right"><span>Why FDI engagements don't compound</span></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top: 70px;">The problem</div>
+    <h1 style="margin-top: 28px; max-width: 1600px;">
+      Every FDI engagement is rebuilt from scratch — because no two tenants are shaped the same.
+    </h1>
+
+    <div class="three-col">
+      <div class="cell">
+        <div class="num">01 — Naming chaos</div>
+        <h3>One tenant says <span class="mono">X_*</span>. Another says <span class="mono">ROBUST_*</span>. Another has no prefix at all.</h3>
+        <p>Static catalogs of "tables we've seen before" fail on the next engagement. The classifier has to learn each tenant from itself.</p>
+      </div>
+      <div class="cell">
+        <div class="num">02 — Hidden carryover</div>
+        <h3>OBIA legacy <span class="mono">W_*</span> tables, embedded customer markers, versioned <span class="mono">_V2</span> archives — everywhere.</h3>
+        <p>Lifecycle artifacts look like real objects to a deploy script. Templating them is how production breaks.</p>
+      </div>
+      <div class="cell">
+        <div class="num">03 — Unprovable claims</div>
+        <h3>"Client-ready." "Battle-tested." "Production-grade." No artifact behind the words.</h3>
+        <p>The industry runs on assertion. Audits, security reviews, and CIOs need the evidence file — and no one ships it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── 04 / THESIS ───────────────── -->
+  <section data-label="04 Thesis" class="s-thesis">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>04 / Thesis</span></div>
+      <div class="right"><span>The one-line operating principle</span></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top: 50px;">The thesis</div>
+    <h2>
+      Treat the engagement as <em>input</em>. Treat the <em>proof pack</em> as the deliverable.
+      Refuse to ship any claim the tool cannot back with an artifact.
+    </h2>
+    <p class="sub">
+      Everything below — the scanner, the classifier, the readiness ladder, the conformance lab —
+      is the mechanical expression of that one rule.
+    </p>
+  </section>
+
+  <!-- ───────────────── 05 / DEFINITION ───────────────── -->
+  <section data-label="05 Definition">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>05 / Definition</span></div>
+      <div class="right"><span>What it is, in one paragraph</span></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top: 70px;">Definition</div>
+    <h1 style="margin-top: 28px;">FDI Practice OS, in one paragraph.</h1>
+
+    <div class="define">
+      <div class="label">noun · /ɛf di aɪ ˈpræktɪs ˌɒs/</div>
+      <div class="body-text">
+        A Python framework that <em>scans</em> any Oracle Fusion Data Intelligence tenant,
+        <em>classifies</em> every object across three adaptive layers, <em>generates</em>
+        parameterized engagement artifacts re-deployable to any new tenant in minutes,
+        and <em>emits</em> a fifteen-artifact proof pack <span class="mono-tag">+</span>
+        conformance certificate <span class="mono-tag">+</span> readiness verdict —
+        so a CIO, an auditor, or the next consultant on the engagement can verify the work
+        without taking anyone's word for it.
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── 06 / 3-LAYER CLASSIFIER ───────────────── -->
+  <section data-label="06 Classifier">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>06 / Architecture</span><span class="dot">·</span><span>part 1 of 3</span></div>
+      <div class="right"><span>How the tool understands a tenant it has never seen</span></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top: 70px;">How it works · the adaptive classifier</div>
+    <h1 style="margin-top: 28px; max-width: 1600px;">Three layers, each catching what the layer above missed.</h1>
+
+    <div class="pipeline">
+      <div class="layer">
+        <div class="n">01</div>
+        <div class="name">Static catalog<span class="sub">baseline.py · ~50 prefixes</span></div>
+        <div class="desc">Seeded Oracle prefixes (DW_, FDI_, HCDS_) and the most common consultancy conventions (X_, WCV_, ROBUST_). Bootstrap layer — never the full universe.</div>
+        <div class="signal">covers known<br/>~60% of objects</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="layer">
+        <div class="n">02</div>
+        <div class="name">Corpus learner<span class="sub">tenant-profile inference · zero priors</span></div>
+        <div class="desc">Discovers this tenant's branded prefixes, table-role suffix conventions (_F / _D / _DH), identifier style, OBIA carryover, lifecycle artifacts — purely from the scan in front of it.</div>
+        <div class="signal">learns new<br/>industries in situ</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="layer">
+        <div class="n">03</div>
+        <div class="name">Claude adjudicator<span class="sub">confidence-scored · refuses below 0.60</span></div>
+        <div class="desc">Sees full TenantProfile + column-level evidence. Decides domain coherence and cross-table groupings. Below confidence 0.60, returns "leave to human" instead of guessing.</div>
+        <div class="signal">manual_review<br/>is a first-class output</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── 07 / READINESS LADDER ───────────────── -->
+  <section data-label="07 Ladder">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>07 / Architecture</span><span class="dot">·</span><span>part 2 of 3</span></div>
+      <div class="right"><span>The promotion ladder</span></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top: 70px;">How it works · the readiness ladder</div>
+    <h1 style="margin-top: 28px; max-width: 1500px;">Twelve rungs. Single-rung promotion only. Evidence required at every gate.</h1>
+
+    <div class="ladder">
+      <div class="rungs">
+        <div class="rung"><span class="n">00</span><span class="name">CORPUS_CLASSIFIED</span><span class="tag">scanner ran</span></div>
+        <div class="rung"><span class="n">01</span><span class="name">TEMPLATE_DRAFTED</span><span class="tag">files on disk</span></div>
+        <div class="rung"><span class="n">02</span><span class="name">ORACLE_FIXTURE_WRITE_STAGED</span><span class="tag">free 23ai proven</span></div>
+        <div class="rung you"><span class="n">03</span><span class="name">FDI_CONFORMANCE_CERTIFIED</span><span class="tag">today · you are here</span></div>
+        <div class="rung you"><span class="n">04</span><span class="name">OAC_ARTIFACT_STATIC_CONFORMANCE</span><span class="tag">static harness pass</span></div>
+        <div class="rung"><span class="n">05</span><span class="name">OAC_AUTH_FLOW_VALIDATED</span><span class="tag">real IdP token</span></div>
+        <div class="rung"><span class="n">06</span><span class="name">OAC_LIVE_API_READ_VALIDATED</span><span class="tag">REST reads succeed</span></div>
+        <div class="rung"><span class="n">07</span><span class="name">OAC_LIVE_IMPORT_VALIDATED</span><span class="tag">live import + diff</span></div>
+        <div class="rung"><span class="n">08</span><span class="name">OAC_LIVE_ROLLBACK_VALIDATED</span><span class="tag">hash matches pre</span></div>
+        <div class="rung"><span class="n">09</span><span class="name">EXTERNAL_TENANT_VALIDATED</span><span class="tag">real customer scan</span></div>
+        <div class="rung target"><span class="n">10</span><span class="name">CLIENT_READY_READ</span><span class="tag">production read</span></div>
+        <div class="rung target"><span class="n">11</span><span class="name">CLIENT_READY_WRITE</span><span class="tag">dual approval</span></div>
+      </div>
+      <div class="commentary">
+        <p class="blurb">
+          The label is assigned by <em>evidence</em>, not assertion. Manifests carry the rung;
+          promoter code refuses to skip rungs; demotion is always allowed when a fixture proof fails.
+        </p>
+        <div class="rule-card">
+          RULE — every promotion is single-rung.<br/>
+          Demotion is always allowed.<br/>
+          The certificate name carries the rung.<br/>
+          No one promotes themselves on a slide.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── 08 / CONFORMANCE LAB ───────────────── -->
+  <section data-label="08 Conformance Lab">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>08 / Architecture</span><span class="dot">·</span><span>part 3 of 3</span></div>
+      <div class="right"><span>Nine hostile suites · negative controls last</span></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top: 60px;">How it works · the conformance lab</div>
+    <h1 style="margin-top: 20px; font-size: 56px; max-width: 1600px;">A hostile harness that tries to break the tool before a customer can.</h1>
+
+    <div class="lab-grid">
+      <div class="suite">
+        <div class="tag-row"><span class="ix">SUITE / 01</span><span class="pip"></span></div>
+        <h3>Schema introspection</h3>
+        <p>Seven hostile tenant profiles incl. legacy OBIA, no-prefix, SCD2 variant, plus the DROP_TABLE_USERS keyword trap.</p>
+      </div>
+      <div class="suite">
+        <div class="tag-row"><span class="ix">SUITE / 02</span><span class="pip"></span></div>
+        <h3>Permission boundary</h3>
+        <p>Scenario-based grant + role checks: tenant-quoted identifiers, OAX$ role membership, cross-schema spillover.</p>
+      </div>
+      <div class="suite">
+        <div class="tag-row"><span class="ix">SUITE / 03</span><span class="pip warn"></span></div>
+        <h3>Dialect fidelity</h3>
+        <p>Catalogues Oracle-vs-DuckDB SQL trap surface. Warning-only: tool refuses to claim what it cannot prove on real Oracle.</p>
+      </div>
+      <div class="suite">
+        <div class="tag-row"><span class="ix">SUITE / 04</span><span class="pip"></span></div>
+        <h3>Environment isolation</h3>
+        <p>Injects test / dev / stage / prod cross-contamination. Every leak must be caught at parameterization.</p>
+      </div>
+      <div class="suite">
+        <div class="tag-row"><span class="ix">SUITE / 05</span><span class="pip"></span></div>
+        <h3>OAC auth policy</h3>
+        <p>client_credentials for OAC REST blocked at the policy gate. Gov-cloud non-RPA strategies refused. Bearer redaction enforced.</p>
+      </div>
+      <div class="suite">
+        <div class="tag-row"><span class="ix">SUITE / 06</span><span class="pip"></span></div>
+        <h3>Performance limits</h3>
+        <p>500-column wide-table prompt budget · 10K-table corpus learner timeout · identical-column false-clustering guard.</p>
+      </div>
+      <div class="suite">
+        <div class="tag-row"><span class="ix">SUITE / 07</span><span class="pip warn"></span></div>
+        <h3>Behavioral diff</h3>
+        <p>Oracle ↔ DuckDB semantic gaps (empty-string-as-NULL, locking, MV refresh). Warning-only until the diff engine ships.</p>
+      </div>
+      <div class="suite">
+        <div class="tag-row"><span class="ix">SUITE / 08</span><span class="pip"></span></div>
+        <h3>OAC concierge static</h3>
+        <p>Action classification, approval gating, secret redaction for the OAC concierge — without calling the live API.</p>
+      </div>
+      <div class="suite">
+        <div class="tag-row"><span class="ix">SUITE / 09</span><span class="pip"></span></div>
+        <h3>Negative controls</h3>
+        <p>The harness must catch its own blind spots. If any trap is missed, the cert flips to <span class="mono" style="color: var(--red);">FAILED</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── 09 / UNBOXING TITLE ───────────────── -->
+  <section data-label="09 What you get" class="s-unbox">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>PART II</span><span class="dot">·</span><span>What you get when you buy it</span></div>
+      <div class="right"><span>09 / 17</span></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top: 50px;">Part II</div>
+    <h1>What's<br/>in the <em>box.</em></h1>
+
+    <div class="legend">
+      <div class="item"><div class="k">Module 01</div><div class="v">The Practice CLI</div></div>
+      <div class="item"><div class="k">Module 02</div><div class="v">The 15-Artifact Proof Pack</div></div>
+      <div class="item"><div class="k">Module 03</div><div class="v">The Conformance Certificate</div></div>
+      <div class="item"><div class="k">Module 04</div><div class="v">The 9-Vertical Fixture</div></div>
+      <div class="item"><div class="k">Module 05</div><div class="v">Honesty Engineering</div></div>
+    </div>
+  </section>
+
+  <!-- ───────────────── 10 / MODULE 01 — CLI ───────────────── -->
+  <section data-label="10 Module 01 CLI">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>10 / Module 01</span><span class="dot">·</span><span>The CLI</span></div>
+      <div class="right"><span>practice — version 1.1.0</span></div>
+    </div>
+
+    <div class="module">
+      <div class="left">
+        <div class="module-no">Module 01 · ./practice</div>
+        <div class="title">A four-verb CLI that takes a tenant from <em>unknown</em> to <em>templated.</em></div>
+        <div class="blurb">
+          One binary, four primary verbs, two connectors (DuckDB sim + Oracle SQLcl).
+          The output of each step is the input of the next — every artifact on disk, every decision auditable.
+        </div>
+        <div class="bullets">
+          <div class="b"><span class="x">scan ▸</span><span class="t">Connector-agnostic tenant introspection. Outputs ScanReport JSON + SHA-256.</span></div>
+          <div class="b"><span class="x">classify ▸</span><span class="t">Resolves ambiguous objects, suggests template groupings with confidence scores.</span></div>
+          <div class="b"><span class="x">generate ▸</span><span class="t">Materializes a parameterized template with provenance + connector_gaps written in.</span></div>
+          <div class="b"><span class="x">fixture ▸</span><span class="t">Two-rung dev ladder: DuckDB simulator and Oracle Free 23ai, with rollback proof.</span></div>
+        </div>
+      </div>
+
+      <div class="artifact">
+        <div class="artifact-label">Terminal · live session</div>
+        <div class="cli">
+          <div><span class="prompt">$</span> practice scan <span class="arg">--connector oracle</span></div>
+          <div class="ok">✓ Scan complete → /tmp/scan.json</div>
+          <div class="comment">  Connector:        oracle/sqlcl@FREEPDB1</div>
+          <div class="comment">  Scan SHA-256:     7a4f9b…</div>
+          <div class="comment">  Tables (total):   2,184    custom: 247    ambiguous: 18</div>
+          <div class="comment">  OAX$ roles:       12       Subject areas: 9</div>
+          <div style="height: 14px;"></div>
+          <div><span class="prompt">$</span> practice classify <span class="arg">--scan /tmp/scan.json</span></div>
+          <div class="ok">  ✓ Classified 18 object(s) via claude-sonnet-4.5</div>
+          <div class="comment">  Suggested template groupings:</div>
+          <div class="comment">    - practice-epic-cost-center (0.94)</div>
+          <div class="comment">    - shipment-route-analytics  (0.71)</div>
+          <div style="height: 14px;"></div>
+          <div><span class="prompt">$</span> practice generate <span class="arg">--grouping-id practice-epic-cost-center</span></div>
+          <div class="ok">✓ Template generated: clients/_template/exports/…</div>
+          <div class="comment">  Tables: 7    Parameters: 14    Artifacts: 23</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-rail">▸ 01 / 05 modules</div>
+  </section>
+
+  <!-- ───────────────── 11 / MODULE 02 — PROOF PACK ───────────────── -->
+  <section data-label="11 Module 02 Proof Pack">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>11 / Module 02</span><span class="dot">·</span><span>The Proof Pack</span></div>
+      <div class="right"><span>15 artifacts · one evidence_bundle.zip</span></div>
+    </div>
+
+    <div class="module">
+      <div class="left">
+        <div class="module-no">Module 02 · proof_pack/</div>
+        <div class="title">Fifteen artifacts. One <em>signed</em> bundle. The deliverable a CIO can actually audit.</div>
+        <div class="blurb">
+          Every engagement produces the same fifteen files in the same order, with SHA-256
+          for each. The bundle is the deliverable — what changes between engagements is
+          the data inside, never the shape.
+        </div>
+        <div class="bullets">
+          <div class="b"><span class="x">▸</span><span class="t">Object classification + deployability matrix as CSV — open in Excel, hand to the auditor.</span></div>
+          <div class="b"><span class="x">▸</span><span class="t">Hard-fail report names every blocker by name — never silently suppressed.</span></div>
+          <div class="b"><span class="x">▸</span><span class="t">Manual-review queue is a first-class artifact — the tool's refusals are auditable too.</span></div>
+          <div class="b"><span class="x">▸</span><span class="t">Validation pack ships as runnable SQL — the proof can be re-executed any time.</span></div>
+        </div>
+      </div>
+
+      <div class="artifact">
+        <div class="artifact-label">evidence_bundle.zip · contents</div>
+        <div class="pack-grid">
+          <div class="file"><span class="i">01</span><span class="n">corpus_profile.json</span></div>
+          <div class="file"><span class="i">02</span><span class="n">prefix_inventory.json</span></div>
+          <div class="file"><span class="i">03</span><span class="n">object_classification.csv</span></div>
+          <div class="file"><span class="i">04</span><span class="n">deployability_matrix.csv</span></div>
+          <div class="file"><span class="i">05</span><span class="n">dependency_graph.json</span></div>
+          <div class="file"><span class="i">06</span><span class="n">parameter_schema.yaml</span></div>
+          <div class="file"><span class="i">07</span><span class="n">template_boundary.yaml</span></div>
+          <div class="file"><span class="i">08</span><span class="n">validation_pack.sql</span></div>
+          <div class="file"><span class="i">09</span><span class="n">validation_manifest.json</span></div>
+          <div class="file"><span class="i">10</span><span class="n">deployment_plan.json</span></div>
+          <div class="file"><span class="i">11</span><span class="n">rollback_plan.json</span></div>
+          <div class="file"><span class="i">12</span><span class="n">hard_fail_report.md</span></div>
+          <div class="file"><span class="i">13</span><span class="n">manual_review_queue.md</span></div>
+          <div class="file"><span class="i">14</span><span class="n">readiness_verdict.md</span></div>
+          <div class="file"><span class="i">15</span><span class="n">evidence_bundle.manifest.json</span></div>
+        </div>
+        <div class="small mono" style="margin-top: 12px; color: var(--mute); font-size: 24px;">
+          sha256 per file · single .zip · re-runnable from the same ScanReport
+        </div>
+      </div>
+    </div>
+    <div class="module-rail">▸ 02 / 05 modules</div>
+  </section>
+
+  <!-- ───────────────── 12 / MODULE 03 — CERTIFICATE ───────────────── -->
+  <section data-label="12 Module 03 Certificate">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>12 / Module 03</span><span class="dot">·</span><span>The Conformance Certificate</span></div>
+      <div class="right"><span>label assigned by the runner, never by claim</span></div>
+    </div>
+
+    <div class="module">
+      <div class="left">
+        <div class="module-no">Module 03 · certify.py</div>
+        <div class="title">A certificate that <em>names what it does</em> and <em>names what it doesn't.</em></div>
+        <div class="blurb">
+          The label header carries the rung, the warning buckets, and the explicit non-claims:
+          no live OAC API. No external tenant. No behavioral Oracle/DuckDB equivalence.
+          Reviewers see the gap before they sign.
+        </div>
+        <div class="bullets">
+          <div class="b"><span class="x">▸</span><span class="t">Three warning taxonomies — manual_review, behavioral, oracle_required — counted separately.</span></div>
+          <div class="b"><span class="x">▸</span><span class="t">Catalogued vs Pass columns so a warnings-only suite doesn't read as zero.</span></div>
+          <div class="b"><span class="x">▸</span><span class="t">Negative controls run last — if any blind-spot trap is missed, the cert flips to FAILED.</span></div>
+          <div class="b"><span class="x">▸</span><span class="t">JSON + Markdown emitted side-by-side, timestamped, into harness/certificates/.</span></div>
+        </div>
+      </div>
+
+      <div class="artifact">
+        <div class="artifact-label">certificate_20260519T021400Z.md · excerpt</div>
+        <div class="cert">
+          <div class="head"># FDI-CONFORMANCE CERTIFIED v1.1.0</div>
+          <div class="row"><span class="k">Certification label</span><span class="v green">CERTIFIED</span></div>
+          <div class="row"><span class="k">Readiness rung</span><span class="v amber">04 / OAC_ARTIFACT_STATIC</span></div>
+          <div class="row"><span class="k">Suites passed</span><span class="v">9 / 9</span></div>
+          <div class="row"><span class="k">Manual-review warnings</span><span class="v amber">3</span></div>
+          <div class="row"><span class="k">Behavioral warnings</span><span class="v amber">11</span></div>
+          <div class="row"><span class="k">Blockers</span><span class="v green">0</span></div>
+          <div class="row"><span class="k">Live OAC API validated</span><span class="v">NO</span></div>
+          <div class="row"><span class="k">External tenant validated</span><span class="v">NO</span></div>
+          <div class="row"><span class="k">Client-ready</span><span class="v">NO — requires rung 10</span></div>
+          <div class="seal">✓ Negative-control gate · 12 / 12 traps detected</div>
+        </div>
+      </div>
+    </div>
+    <div class="module-rail">▸ 03 / 05 modules</div>
+  </section>
+
+  <!-- ───────────────── 13 / MODULE 04 — FIXTURE ───────────────── -->
+  <section data-label="13 Module 04 Fixture">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>13 / Module 04</span><span class="dot">·</span><span>The 9-vertical fixture</span></div>
+      <div class="right"><span>seed_oracle.sql · one schema, nine industries</span></div>
+    </div>
+
+    <div class="module">
+      <div class="left">
+        <div class="module-no">Module 04 · lab/fixtures/</div>
+        <div class="title">A dev fixture that proves the tool handles industries it has <em>never seen.</em></div>
+        <div class="blurb">
+          One Oracle Free 23ai schema, ~50 tables, nine industry patterns side-by-side
+          plus the OBIA legacy carryover and lifecycle artifacts. The corpus learner
+          discovers every one of them with no prior catalog entry.
+        </div>
+        <div class="bullets">
+          <div class="b"><span class="x">▸</span><span class="t">DuckDB simulator for fast iteration · Oracle Free 23ai on a Tailscale host for write proofs.</span></div>
+          <div class="b"><span class="x">▸</span><span class="t">Templates from DuckDB scans watermarked SIM_ONLY — promotion refused above rung 2.</span></div>
+          <div class="b"><span class="x">▸</span><span class="t">Adding a tenth vertical requires zero catalog edits — just a re-scan.</span></div>
+        </div>
+      </div>
+
+      <div class="artifact">
+        <div class="artifact-label">seed_oracle.sql · industry matrix</div>
+        <table class="fixture-table">
+          <thead>
+            <tr><th>industry</th><th>sample table</th><th>role</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Financial services</td><td>RISK_VAR_HISTORICAL_F <span class="ex">· BASEL_CAPITAL_TIER1_F</span></td><td>fact</td></tr>
+            <tr><td>Insurance</td><td>POLICY_INFORCE_F <span class="ex">· REINSURANCE_TREATY_D</span></td><td>fact / dim</td></tr>
+            <tr><td>Retail</td><td>SKU_MASTER_D <span class="ex">· MARKDOWN_OPTIMIZATION_F</span></td><td>fact / dim</td></tr>
+            <tr><td>Manufacturing</td><td>BOM_HEADER_D <span class="ex">· MACHINE_DOWNTIME_F</span></td><td>fact / dim</td></tr>
+            <tr><td>Higher education</td><td>STUDENT_ENROLLMENT_F <span class="ex">· FACULTY_APPOINTMENT_D</span></td><td>fact / dim</td></tr>
+            <tr><td>Public sector</td><td>GRANT_FUND_F <span class="ex">· AGENCY_BUDGET_F</span></td><td>fact</td></tr>
+            <tr><td>Healthcare (Tenant Alpha)</td><td>ROBUST_FACT_COSTCENTER <span class="ex">· PRACTICE_EPIC_DICT</span></td><td>custom</td></tr>
+            <tr><td>Healthcare (Tenant Bravo)</td><td>BRIDGED_FACT_* <span class="ex">· EPBCS_PRCT_BASE</span></td><td>custom</td></tr>
+            <tr><td>OBIA legacy carryover</td><td>W_PARTY_D <span class="ex">· WC_GL_BALANCE_F</span></td><td>legacy</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="module-rail">▸ 04 / 05 modules</div>
+  </section>
+
+  <!-- ───────────────── 14 / MODULE 05 — HONESTY ───────────────── -->
+  <section data-label="14 Module 05 Honesty">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>14 / Module 05</span><span class="dot">·</span><span>Honesty engineering</span></div>
+      <div class="right"><span>the part you don't get from anyone else</span></div>
+    </div>
+
+    <div class="module">
+      <div class="left">
+        <div class="module-no">Module 05 · throughout the codebase</div>
+        <div class="title">The honesty is not <em>aesthetic.</em> It's <em>mechanical.</em></div>
+        <div class="blurb">
+          Every escape hatch a normal SaaS uses to soften bad news has been welded shut.
+          A claim cannot exist without an artifact. A rung cannot be skipped.
+          A warning cannot be silently re-labeled a pass.
+        </div>
+        <div class="bullets">
+          <div class="b"><span class="x">▸</span><span class="t">SIM_ONLY watermarks travel with every artifact derived from the DuckDB simulator.</span></div>
+          <div class="b"><span class="x">▸</span><span class="t">manual_review_honesty is itself a scored category — auto-approvals at low confidence fail the cert.</span></div>
+          <div class="b"><span class="x">▸</span><span class="t">connector_gaps appear in every manifest — what the scanner could not see, named per artifact.</span></div>
+        </div>
+      </div>
+
+      <div class="artifact">
+        <div class="artifact-label">in-code stamps that survive distribution</div>
+        <div class="honest-grid">
+          <div class="h">
+            <div class="stamp-row"><span class="stamp">SIM_ONLY</span></div>
+            <div class="copy">DuckDB-sourced templates carry a banner file. Promotion refused above rung 2 until a real-Oracle re-scan succeeds.</div>
+          </div>
+          <div class="h">
+            <div class="stamp-row"><span class="stamp green">CERTIFIED · v1.1.0</span></div>
+            <div class="copy">The cert label format is fixed: rung name + warning bucket counts. No marketing variants permitted.</div>
+          </div>
+          <div class="h">
+            <div class="stamp-row"><span class="stamp">MANUAL_REVIEW</span></div>
+            <div class="copy">When confidence drops below 0.60, the classifier returns "leave to human" instead of guessing. The refusal is the feature.</div>
+          </div>
+          <div class="h">
+            <div class="stamp-row"><span class="stamp red">HARD_FAIL</span></div>
+            <div class="copy">Eight conditions block a client-ready claim — leaked tenant literals, lifecycle in deploy set, fact without grain. Named, never silent.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="module-rail">▸ 05 / 05 modules</div>
+  </section>
+
+  <!-- ───────────────── 15 / OUTCOMES ───────────────── -->
+  <section data-label="15 Outcomes">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>15 / Outcomes</span></div>
+      <div class="right"><span>what changes after you install it</span></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top: 70px;">Outcomes</div>
+    <h1 style="margin-top: 28px;">A new tenant goes from "weeks of analysis" to "an audit-ready deploy plan in an afternoon."</h1>
+
+    <div class="outcomes">
+      <div class="col before">
+        <div class="k">Before</div>
+        <div class="big">3–6 weeks</div>
+        <div class="label-row">
+          <p>per-engagement scaffolding rebuilt from scratch</p>
+          <p>classification by tribal memory of "tables Alithya's clients use"</p>
+          <p>deliverable: a slide deck and a Confluence page</p>
+          <p>no artifact a CIO can audit independently</p>
+        </div>
+      </div>
+      <div class="arrow-col">▸ install ▸</div>
+      <div class="col after">
+        <div class="k">After</div>
+        <div class="big">≈ 4 hours</div>
+        <div class="label-row">
+          <p>scan → classify → generate → proof pack, end-to-end</p>
+          <p>per-tenant TenantProfile + connector_gaps disclosed</p>
+          <p>deliverable: a signed 15-artifact bundle + conformance cert</p>
+          <p>readiness verdict with the biggest unresolved risk named</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── 16 / CHANNELS / PRICING ───────────────── -->
+  <section data-label="16 How to buy">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>16 / Distribution</span></div>
+      <div class="right"><span>three ways in · pick the one that fits</span></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top: 70px;">How to get it</div>
+    <h1 style="margin-top: 28px; max-width: 1700px;">Three channels. Same artifact. Different levels of hand-holding.</h1>
+
+    <div class="channels">
+      <div class="chan">
+        <div class="label">Channel · 01</div>
+        <h3>Upwork</h3>
+        <div class="price">$4,800<span class="unit">/ engagement</span></div>
+        <div class="includes">
+          <div class="i"><span class="c">✓</span><span>Practice OS source repo, MIT-licensed for your tenancy</span></div>
+          <div class="i"><span class="c">✓</span><span>One scan + proof pack run against your tenant</span></div>
+          <div class="i"><span class="c">✓</span><span>Signed evidence_bundle.zip + conformance certificate</span></div>
+          <div class="i"><span class="c">✓</span><span>2 × 60-min handoff calls (async-first)</span></div>
+          <div class="i"><span class="c">✓</span><span>90 days of point-release upgrades</span></div>
+        </div>
+        <div class="cta">→ best for: a specific tenant you already need scanned</div>
+      </div>
+
+      <div class="chan feature">
+        <div class="label">Channel · 02 · most chosen</div>
+        <h3>In-person engagement</h3>
+        <div class="price">$22,000<span class="unit">/ practice</span></div>
+        <div class="includes">
+          <div class="i"><span class="c">✓</span><span>Everything in Upwork tier</span></div>
+          <div class="i"><span class="c">✓</span><span>3-day on-site install for your FDI / OAC practice</span></div>
+          <div class="i"><span class="c">✓</span><span>Custom static catalog tuning for your client portfolio</span></div>
+          <div class="i"><span class="c">✓</span><span>Conformance lab adapted to your readiness rubric</span></div>
+          <div class="i"><span class="c">✓</span><span>12 months of upgrades + quarterly review</span></div>
+        </div>
+        <div class="cta">→ best for: consultancies running 5+ FDI engagements / year</div>
+      </div>
+
+      <div class="chan">
+        <div class="label">Channel · 03</div>
+        <h3>Online · self-serve</h3>
+        <div class="price">$1,200<span class="unit">/ year</span></div>
+        <div class="includes">
+          <div class="i"><span class="c">✓</span><span>Practice OS source repo + Docker fixture stack</span></div>
+          <div class="i"><span class="c">✓</span><span>Documentation + the 9-vertical sample corpus</span></div>
+          <div class="i"><span class="c">✓</span><span>Discord support · response within 2 business days</span></div>
+          <div class="i"><span class="c">✓</span><span>Continuous upgrades for the license term</span></div>
+          <div class="i"><span class="c">✓</span><span>Office-hours session monthly</span></div>
+        </div>
+        <div class="cta">→ best for: a solo practitioner or an FDI lab</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── 17 / CLOSE ───────────────── -->
+  <section data-label="17 Close" class="s-close">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="meta-strip">
+      <div class="left"><span>17 / Close</span></div>
+      <div class="right"><span>Thank you · let's run a scan</span></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top: 40px;">Next step</div>
+    <div class="close-line">
+      Send me the read-only credentials. I'll send back the <em>proof pack.</em>
+    </div>
+
+    <div class="contact">
+      <div>
+        <div class="k">Author</div>
+        <div class="v">Cory Cates</div>
+      </div>
+      <div>
+        <div class="k">Repository</div>
+        <div class="v">github.com/corycates8298 / oracle-fdi-practice-os</div>
+      </div>
+      <div>
+        <div class="k">Channels</div>
+        <div class="v">Upwork · In-person · Online</div>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+</body>
+</html>
