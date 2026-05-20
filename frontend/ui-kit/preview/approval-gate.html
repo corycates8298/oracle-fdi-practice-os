@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="preview-base.css">
+<style>html,body{height:260px;overflow:hidden}</style>
+</head><body>
+<div class="card">
+  <div class="label-eyebrow">Approval gate — type-the-tenant confirmation</div>
+  <div style="background:var(--surface-2);border:1px solid var(--border-strong);border-radius:6px;padding:14px 16px;box-shadow:var(--shadow-overlay)">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span class="pill fail" style="padding:1px 6px"><span class="dot" style="background:var(--signal-red)"></span>APPROVAL REQUIRED</span></div>
+    <div style="font-size:14px;color:var(--fg-1);margin-bottom:8px">You are about to apply <span class="mono">4 artifacts</span> to <span class="mono" style="color:var(--signal-red)">oax1111111111 (tenant_alpha · prod)</span>.</div>
+    <div style="font-size:13px;color:var(--fg-2);margin-bottom:12px">A rollback handle will be issued before any write. Dual approval logged.</div>
+    <div style="font-size:11px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--fg-3);margin-bottom:4px">Type the tenant id to confirm</div>
+    <input style="width:100%;background:var(--surface-inset);border:1px solid var(--border-strong);color:var(--fg-1);padding:8px 10px;border-radius:2px;font-family:var(--font-mono);font-size:13px" value="oax1111111111">
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button style="background:transparent;color:var(--fg-2);border:1px solid var(--border-strong);padding:7px 13px;border-radius:2px;font-size:13px;font-family:inherit">Cancel</button>
+      <button style="background:var(--signal-red);color:#fff;border:none;padding:7px 13px;border-radius:2px;font-size:13px;font-weight:500;font-family:inherit">Apply with rollback handle</button>
+    </div>
+  </div>
+</div></body></html>

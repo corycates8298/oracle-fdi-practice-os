@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="preview-base.css">
+<style>html,body{height:230px;overflow:hidden}</style>
+</head><body>
+<div class="card">
+  <style>
+    .matrix{border:1px solid var(--border-strong);border-radius:var(--radius-2);overflow:hidden;background:var(--surface-1);display:grid;grid-template-columns:1.6fr repeat(4, 1fr);font-size:12px}
+    .matrix > div{padding:6px 10px;border-top:1px solid var(--border-soft);border-left:1px solid var(--border-soft)}
+    .matrix > div:nth-child(-n+5){background:var(--surface-2);font-weight:500;color:var(--fg-2);border-top:none;font-size:11px;letter-spacing:0.04em;text-transform:uppercase}
+    .matrix .name{font-family:var(--font-mono);color:var(--fg-1);font-size:12px;text-transform:none;letter-spacing:0}
+    .cell{display:flex;align-items:center;gap:6px}
+    .cell .dot{width:7px;height:7px;border-radius:50%}
+    .cell .t{font-family:var(--font-mono);color:var(--fg-3);font-size:11px}
+  </style>
+  <div class="label-eyebrow">Test-suite matrix — rows: suites · cols: environments</div>
+  <div class="matrix">
+    <div>Suite</div><div>DuckDB sim</div><div>Oracle Free</div><div>OAC static</div><div>OAC live</div>
+
+    <div class="name">seeded_exclusion</div>
+    <div class="cell"><span class="dot" style="background:var(--cert-green)"></span><span class="t">2.1s</span></div>
+    <div class="cell"><span class="dot" style="background:var(--cert-green)"></span><span class="t">3.4s</span></div>
+    <div class="cell"><span class="dot" style="background:var(--cert-green)"></span><span class="t">1.0s</span></div>
+    <div class="cell"><span class="dot" style="background:var(--fg-disabled)"></span><span class="t">—</span></div>
+
+    <div class="name">parameter_leak_detection</div>
+    <div class="cell"><span class="dot" style="background:var(--cert-green)"></span><span class="t">0.8s</span></div>
+    <div class="cell"><span class="dot" style="background:var(--cert-green)"></span><span class="t">1.2s</span></div>
+    <div class="cell"><span class="dot" style="background:var(--cert-green)"></span><span class="t">0.4s</span></div>
+    <div class="cell"><span class="dot" style="background:var(--fg-disabled)"></span><span class="t">—</span></div>
+
+    <div class="name">grant_rbac_safety</div>
+    <div class="cell"><span class="dot" style="background:var(--cert-green)"></span><span class="t">1.6s</span></div>
+    <div class="cell"><span class="dot" style="background:var(--warn-amber)"></span><span class="t">warn</span></div>
+    <div class="cell"><span class="dot" style="background:var(--fg-disabled)"></span><span class="t">n/r</span></div>
+    <div class="cell"><span class="dot" style="background:var(--fg-disabled)"></span><span class="t">—</span></div>
+
+    <div class="name">oac_concierge_static</div>
+    <div class="cell"><span class="dot" style="background:var(--fg-disabled)"></span><span class="t">n/r</span></div>
+    <div class="cell"><span class="dot" style="background:var(--fg-disabled)"></span><span class="t">n/r</span></div>
+    <div class="cell"><span class="dot" style="background:var(--cert-green)"></span><span class="t">2.8s</span></div>
+    <div class="cell"><span class="dot" style="background:var(--fg-disabled)"></span><span class="t">—</span></div>
+  </div>
+</div></body></html>

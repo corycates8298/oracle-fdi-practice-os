@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FDI Practice OS — Product Roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="colors_and_type.css">
+<style>
+  /* ── Page chrome ─────────────────────────────────────────────────── */
+  body { background: var(--canvas); color: var(--fg-1); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin: 0; min-height: 100vh; }
+  .mono, code, kbd, pre { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+
+  /* FIX-18 · card hover for milestones */
+  .card { transition: box-shadow 0.15s ease, transform 0.15s ease; }
+  .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.15); transform: translateY(-1px); cursor: pointer; }
+  .rm-ms { transition: box-shadow 0.15s ease, transform 0.15s ease, background 0.15s ease; }
+  .rm-ms:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.35); transform: translateY(-1px); cursor: pointer; }
+  .roadmap-page { max-width: 1680px; margin: 0 auto; padding: 32px 36px 60px; }
+  .rm-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
+  .rm-brand { display: flex; align-items: center; gap: 14px; }
+  .rm-brand img { height: 44px; color: var(--fg-1); }
+  .rm-brand h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.015em; margin: 0; }
+  .rm-brand .sub { color: var(--fg-3); font-size: 13px; margin-top: 2px; font-family: var(--font-mono); }
+  .rm-meta { display: flex; gap: 12px; align-items: center; }
+  .rm-back { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: var(--radius-1); color: var(--fg-2); font-size: 13px; text-decoration: none; }
+  .rm-back:hover { background: var(--surface-3); color: var(--fg-1); }
+
+  /* ── Legend strip ────────────────────────────────────────────────── */
+  .rm-legend { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: var(--surface-1); border: 1px solid var(--border-soft); border-radius: var(--radius-2); margin-bottom: 24px; flex-wrap: wrap; font-size: 12px; }
+  .rm-legend .lk { display: flex; align-items: center; gap: 6px; }
+  .rm-legend .swatch { width: 12px; height: 12px; border-radius: 2px; }
+
+  /* ── Timeline grid ───────────────────────────────────────────────── */
+  /* 6 columns for Q3 2026 → Q4 2027 + 1 row-header column */
+  :root {
+    --lane-h: 124px;
+    --quarter-w: minmax(220px, 1fr);
+  }
+  .rm-timeline {
+    display: grid;
+    grid-template-columns: 220px repeat(6, var(--quarter-w));
+    background: var(--surface-1);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-3);
+    overflow: hidden;
+  }
+  /* Quarter header row */
+  .rm-q-hdr {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 14px 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--fg-2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-right: 1px solid var(--border-soft);
+  }
+  .rm-q-hdr.lane-label { background: var(--surface-1); color: var(--fg-3); font-size: 10.5px; }
+  .rm-q-hdr:last-child { border-right: none; }
+
+  /* Lane cells */
+  .rm-lane-label {
+    background: var(--surface-2);
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: var(--lane-h);
+  }
+  .rm-lane-label .lane-num {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--fg-3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .rm-lane-label .lane-name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .rm-lane-label .lane-accent {
+    width: 28px; height: 3px; border-radius: 2px;
+  }
+  .rm-q-cell {
+    border-right: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 10px 8px;
+    min-height: var(--lane-h);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+  }
+  .rm-q-cell:last-child { border-right: none; }
+  .rm-q-cell:nth-child(odd-quarter) { background: rgba(255,255,255,0.01); }
+
+  /* Subtle vertical guide lines on the timeline */
+  .rm-q-cell::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: var(--border-soft);
+    opacity: 0.3;
+  }
+
+  /* Milestone card */
+  .rm-ms {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 10px 8px 22px;
+    border-radius: var(--radius-1);
+    background: var(--surface-2);
+    border: 1px solid var(--border-soft);
+    cursor: default;
+    transition: transform 120ms cubic-bezier(0.2, 0, 0, 1), background 120ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .rm-ms:hover {
+    background: var(--surface-3);
+    transform: translateY(-1px);
+    z-index: 2;
+  }
+  .rm-ms::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 12px;
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    background: var(--lane-color, var(--sys-blue));
+    border-radius: 1px;
+  }
+  .rm-ms .title { font-size: 12.5px; font-weight: 500; line-height: 1.3; color: var(--fg-1); }
+  .rm-ms .desc  { font-size: 11px;   line-height: 1.4; color: var(--fg-3); }
+  .rm-ms .status {
+    display: inline-flex; align-items: center; gap: 4px;
+    align-self: flex-start;
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+  }
+  .rm-ms .status .dot { width: 5px; height: 5px; border-radius: 50%; }
+  .rm-ms.shipping  .status { background: var(--cert-green-tint); color: var(--cert-green); }
+  .rm-ms.shipping  .status .dot { background: var(--cert-green); }
+  .rm-ms.in-progress .status { background: var(--sys-blue-tint); color: var(--sys-blue); }
+  .rm-ms.in-progress .status .dot { background: var(--sys-blue); }
+  .rm-ms.planned   .status { background: rgba(63,74,96,0.18); color: var(--fg-3); }
+  .rm-ms.planned   .status .dot { background: var(--fg-3); }
+  .rm-ms.current   .status { background: var(--signal-red-tint); color: var(--signal-red); }
+  .rm-ms.current   .status .dot { background: var(--signal-red); animation: rm-pulse 1.4s cubic-bezier(0.2, 0, 0, 1) infinite; }
+  @keyframes rm-pulse { 0%,100% { opacity: 1 } 50% { opacity: 0.4 } }
+
+  /* Lane accent colors via CSS vars */
+  .lane-core      { --lane-color: var(--sys-blue);         }
+  .lane-security  { --lane-color: var(--negative-violet);  }
+  .lane-semantic  { --lane-color: var(--cert-green);       }
+  .lane-fdi       { --lane-color: var(--warn-amber);       }
+  .lane-twin      { --lane-color: var(--signal-red);       }
+
+  /* Tooltip via title attribute (browser default) is fine.
+     Also surface a hover overlay for visual cues. */
+
+  /* ── Footer ──────────────────────────────────────────────────────── */
+  .rm-footer {
+    margin-top: 28px;
+    padding: 16px 18px;
+    background: var(--surface-1);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-2);
+    font-size: 12px;
+    color: var(--fg-3);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .rm-footer strong { color: var(--fg-2); }
+
+  /* Banner */
+  .rm-banner {
+    padding: 14px 18px;
+    background: linear-gradient(180deg, var(--negative-violet-tint), transparent);
+    border: 1px solid rgba(122,107,216,0.25);
+    border-radius: var(--radius-2);
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: var(--fg-2);
+  }
+  .rm-banner strong { color: var(--fg-1); }
+
+  /* ── Print ───────────────────────────────────────────────────────────── */
+  @media print {
+    body { background: #fff; color: #000; }
+    .roadmap-header, .rm-header { background: #f5f5f5 !important; }
+    .milestone-card:hover .milestone-tooltip { display: none !important; }
+    .rm-banner, .rm-back { display: none !important; }
+    .rm-timeline { border-color: #ccc; }
+    .rm-ms { background: #fff; border-color: #ddd; color: #000; }
+    .rm-ms .title, .rm-ms .desc { color: #000; }
+    .rm-lane-label, .rm-q-hdr { background: #f5f5f5 !important; color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="roadmap-page">
+
+  <header class="rm-header">
+    <div class="rm-brand">
+      <img src="assets/fdi-practice-os-logo.svg" alt="FDI Practice OS"/>
+      <div>
+        <h1>FDI Practice OS — Product Roadmap</h1>
+        <div class="sub">Q3 2026 → Q4 2027 · Five capability streams · Not affiliated with Oracle Corporation</div>
+      </div>
+    </div>
+    <div class="rm-meta">
+      <a class="rm-back" href="ui_kits/fdi-practice-os/index.html">← Back to UI kit</a>
+    </div>
+  </header>
+
+  <div class="rm-banner">
+    <strong>How to read this:</strong> Each row is one capability stream. Milestones drop into the quarter they land in.
+    Hover any milestone for detail. Anything tagged <strong style="color: var(--signal-red)">CURRENT</strong> is live today;
+    <strong style="color: var(--cert-green)">SHIPPING</strong> is committed for the next release; everything else is roadmap.
+  </div>
+
+  <!-- Legend -->
+  <div class="rm-legend" role="list" aria-label="Capability streams">
+    <div class="lk" role="listitem"><span class="swatch" style="background: var(--sys-blue)"></span><strong style="color: var(--fg-1)">CORE GOVERNANCE</strong></div>
+    <div class="lk" role="listitem"><span class="swatch" style="background: var(--negative-violet)"></span><strong style="color: var(--fg-1)">IDCS + SECURITY</strong></div>
+    <div class="lk" role="listitem"><span class="swatch" style="background: var(--cert-green)"></span><strong style="color: var(--fg-1)">OAC SEMANTIC</strong></div>
+    <div class="lk" role="listitem"><span class="swatch" style="background: var(--warn-amber)"></span><strong style="color: var(--fg-1)">FDI INTELLIGENCE</strong></div>
+    <div class="lk" role="listitem"><span class="swatch" style="background: linear-gradient(135deg, var(--signal-red), var(--negative-violet))"></span><strong style="color: var(--fg-1)">LIVING TWIN</strong></div>
+    <span style="margin-left: auto; color: var(--fg-3); font-family: var(--font-mono); font-size: 11px;">Status: SHIPPING · IN PROGRESS · PLANNED · CURRENT</span>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="rm-timeline">
+    <!-- Header row -->
+    <div class="rm-q-hdr lane-label">Stream</div>
+    <div class="rm-q-hdr">Q3 2026</div>
+    <div class="rm-q-hdr">Q4 2026</div>
+    <div class="rm-q-hdr">Q1 2027</div>
+    <div class="rm-q-hdr">Q2 2027</div>
+    <div class="rm-q-hdr">Q3 2027</div>
+    <div class="rm-q-hdr">Q4 2027</div>
+
+    <!-- LANE 1 — CORE GOVERNANCE -->
+    <div role="rowheader" class="rm-lane-label lane-core">
+      <span class="lane-num">Lane 1</span>
+      <span class="lane-name">Core governance</span>
+      <span class="lane-accent" style="background: var(--sys-blue)"></span>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms shipping lane-core" title="Seven-step wizard. OCI Identity → OAC → IDCS → ADW → Fusion (optional) → Manifest → Review + pre-flight.">
+        <span class="title">Onboarding wizard</span>
+        <span class="desc">7-step, pre-flight validated.</span>
+        <span class="status"><span class="dot"></span>SHIPPING</span>
+      </div>
+      <div role="article" class="rm-ms shipping lane-core" title="Immutable timeline with filters, secret-access entries, SIEM JSON export.">
+        <span class="title">Audit log viewer</span>
+        <span class="desc">Filters + SIEM export.</span>
+        <span class="status"><span class="dot"></span>SHIPPING</span>
+      </div>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms in-progress lane-core" title="Three rollback classes: harness-issued, OAC-console-required, Oracle SR required.">
+        <span class="title">Snapshot registry</span>
+        <span class="desc">3-tier rollback classification.</span>
+        <span class="status"><span class="dot"></span>IN PROGRESS</span>
+      </div>
+      <div role="article" class="rm-ms in-progress lane-core" title="Portfolio dashboard for Practice Leader persona; engagement health roll-up.">
+        <span class="title">Portfolio dashboard</span>
+        <span class="desc">Practice Leader view across all clients.</span>
+        <span class="status"><span class="dot"></span>IN PROGRESS</span>
+      </div>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms planned lane-core" title="Composite readiness scoring across all engagements.">
+        <span class="title">Engagement health scoring</span>
+        <span class="desc">Composite readiness across portfolio.</span>
+        <span class="status"><span class="dot"></span>PLANNED</span>
+      </div>
+    </div>
+    <div class="rm-q-cell"></div>
+    <div class="rm-q-cell"></div>
+    <div class="rm-q-cell"></div>
+
+    <!-- LANE 2 — IDCS + SECURITY -->
+    <div role="rowheader" class="rm-lane-label">
+      <span class="lane-num">Lane 2</span>
+      <span class="lane-name">IDCS + security</span>
+      <span class="lane-accent" style="background: var(--negative-violet)"></span>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms shipping lane-security" title="IDCS group → OAC role map; credential rotation status; federation type indicators.">
+        <span class="title">IDCS role map panel</span>
+        <span class="desc">+ credential freshness.</span>
+        <span class="status"><span class="dot"></span>SHIPPING</span>
+      </div>
+      <div role="article" class="rm-ms shipping lane-security" title="Pre-deploy impact panel: semantic / grants / DDL / workbook severity rows.">
+        <span class="title">Blast radius panel</span>
+        <span class="desc">In approval gate modal.</span>
+        <span class="status"><span class="dot"></span>SHIPPING</span>
+      </div>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms in-progress lane-security" title="All secrets stored in OCI Vault; only references kept in engagement manifest.">
+        <span class="title">OCI Vault integration</span>
+        <span class="desc">Secrets out of env vars.</span>
+        <span class="status"><span class="dot"></span>IN PROGRESS</span>
+      </div>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms planned lane-security" title="Test harness for ADFS / Azure AD / Okta auth path validation.">
+        <span class="title">Federation test harness</span>
+        <span class="desc">ADFS · Azure AD · Okta paths.</span>
+        <span class="status"><span class="dot"></span>PLANNED</span>
+      </div>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms planned lane-security" title="PDSC sync drift detection + IDCS lifecycle alerts.">
+        <span class="title">IDCS lifecycle automation</span>
+        <span class="desc">PDSC drift + alerts.</span>
+        <span class="status"><span class="dot"></span>PLANNED</span>
+      </div>
+    </div>
+    <div class="rm-q-cell"></div>
+    <div class="rm-q-cell"></div>
+
+    <!-- LANE 3 — OAC SEMANTIC -->
+    <div role="rowheader" class="rm-lane-label">
+      <span class="lane-num">Lane 3</span>
+      <span class="lane-name">OAC semantic</span>
+      <span class="lane-accent" style="background: var(--cert-green)"></span>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms shipping lane-semantic" title="Read-only three-layer view: Physical → Business Model → Presentation, with grain assertions.">
+        <span class="title">Semantic layer explorer</span>
+        <span class="desc">Read-only 3-layer view.</span>
+        <span class="status"><span class="dot"></span>SHIPPING</span>
+      </div>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms in-progress lane-semantic" title="Side-by-side comparison of semantic model versions; topology diff highlights changed joins.">
+        <span class="title">Join topology diff</span>
+        <span class="desc">Compare semantic model versions.</span>
+        <span class="status"><span class="dot"></span>IN PROGRESS</span>
+      </div>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms planned lane-semantic" title="Subject area × conformance run matrix; coverage gaps surfaced.">
+        <span class="title">Subject area coverage matrix</span>
+        <span class="desc">Which SAs are covered per run.</span>
+        <span class="status"><span class="dot"></span>PLANNED</span>
+      </div>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms planned lane-semantic" title="Auto-infers metric grain from physical joins. Drops the manual assertion step.">
+        <span class="title">Automated grain assertion</span>
+        <span class="desc">Infer grain from physical joins.</span>
+        <span class="status"><span class="dot"></span>PLANNED</span>
+      </div>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms planned lane-semantic" title="Reuse certified subject areas across clients with parameter overlays.">
+        <span class="title">Cross-tenant SA promotion</span>
+        <span class="desc">Reuse certified SAs across clients.</span>
+        <span class="status"><span class="dot"></span>PLANNED</span>
+      </div>
+    </div>
+    <div class="rm-q-cell"></div>
+
+    <!-- LANE 4 — FDI INTELLIGENCE -->
+    <div role="rowheader" class="rm-lane-label">
+      <span class="lane-num">Lane 4</span>
+      <span class="lane-name">FDI intelligence</span>
+      <span class="lane-accent" style="background: var(--warn-amber)"></span>
+    </div>
+    <div class="rm-q-cell"></div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms in-progress lane-fdi" title="Validates custom artifacts against Oracle's published FDI patch compatibility manifest.">
+        <span class="title">FDI upgrade compatibility</span>
+        <span class="desc">Check against Oracle patch manifest.</span>
+        <span class="status"><span class="dot"></span>IN PROGRESS</span>
+      </div>
+      <div role="article" class="rm-ms in-progress lane-fdi" title="Maps OBIA W_ / C_ tables to FDI equivalents; surfaces gaps that need re-modelling.">
+        <span class="title">OBIA migration assistant</span>
+        <span class="desc">W_ / C_ tables → FDI equivalents.</span>
+        <span class="status"><span class="dot"></span>IN PROGRESS</span>
+      </div>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms planned lane-fdi" title="Tests that OAX_ prefix isolation holds across the augmentation overlay.">
+        <span class="title">Augmentation overlay validator</span>
+        <span class="desc">OAX_ prefix isolation tests.</span>
+        <span class="status"><span class="dot"></span>PLANNED</span>
+      </div>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms planned lane-fdi" title="Read-only view of FDI pipeline runs: last load, lag, failure alerts.">
+        <span class="title">FDI pipeline run status</span>
+        <span class="desc">Last load · lag · alerts.</span>
+        <span class="status"><span class="dot"></span>PLANNED</span>
+      </div>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms planned lane-fdi" title="Validates every OCI endpoint URL against the engagement's data residency declaration.">
+        <span class="title">Data residency compliance gate</span>
+        <span class="desc">OCI region per engagement manifest.</span>
+        <span class="status"><span class="dot"></span>PLANNED</span>
+      </div>
+    </div>
+    <div class="rm-q-cell"></div>
+
+    <!-- LANE 5 — LIVING TWIN -->
+    <div role="rowheader" class="rm-lane-label">
+      <span class="lane-num">Lane 5</span>
+      <span class="lane-name">Living Twin</span>
+      <span class="lane-accent" style="background: linear-gradient(90deg, var(--signal-red), var(--negative-violet))"></span>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms current lane-twin" title="Simulation preview surface. Clearly flagged. No evidence generated. Promotion disabled.">
+        <span class="title">Living Twin v1</span>
+        <span class="desc">Simulation preview. No evidence.</span>
+        <span class="status"><span class="dot"></span>CURRENT</span>
+      </div>
+    </div>
+    <div class="rm-q-cell"></div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms planned lane-twin" title="What-if scenario branching. Model 'what if I promote this rung?' without touching certified planes.">
+        <span class="title">Living Twin v2</span>
+        <span class="desc">Scenario branching.</span>
+        <span class="status"><span class="dot"></span>PLANNED</span>
+      </div>
+    </div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms planned lane-twin" title="Synthetic data injection. Runs harness against generated Fusion-schema-compliant data.">
+        <span class="title">Living Twin v3</span>
+        <span class="desc">Synthetic data injection.</span>
+        <span class="status"><span class="dot"></span>PLANNED</span>
+      </div>
+    </div>
+    <div class="rm-q-cell"></div>
+    <div class="rm-q-cell">
+      <div role="article" class="rm-ms planned lane-twin" title="Evidence-generating simulation mode. Requires Oracle partner certification before GA.">
+        <span class="title">Living Twin GA</span>
+        <span class="desc">Evidence-generating sim mode.</span>
+        <span class="status"><span class="dot"></span>PLANNED</span>
+      </div>
+    </div>
+  </div>
+
+  <footer class="rm-footer">
+    <span>Roadmap is indicative. Dates subject to change based on Oracle platform updates and partner certification requirements.</span>
+    <span><strong>This tool is not affiliated with, endorsed by, or a product of Oracle Corporation.</strong></span>
+    <span class="mono" style="color: var(--fg-3)">Last updated: May 2026 · FDI Practice OS · v0.1.0 · build 7f3a91c</span>
+  </footer>
+</div>
+
+<script>
+  // Derive aria-labels for milestone cards: "<title> · <quarter>"
+  (function () {
+    var QUARTERS = ['Q3 2026','Q4 2026','Q1 2027','Q2 2027','Q3 2027','Q4 2027'];
+    document.querySelectorAll('.rm-q-cell').forEach(function (cell, idx) {
+      // 6 quarter cells per lane (5 lanes -> 30 cells total). idx % 6 maps to quarter.
+      var q = QUARTERS[idx % 6];
+      cell.querySelectorAll('.rm-ms').forEach(function (ms) {
+        var titleEl = ms.querySelector('.title');
+        var statusEl = ms.querySelector('.status');
+        var title = titleEl ? titleEl.textContent.trim() : 'milestone';
+        var status = statusEl ? statusEl.textContent.trim() : '';
+        ms.setAttribute('aria-label', title + ' · ' + q + (status ? ' · ' + status : ''));
+      });
+    });
+  })();
+</script>
+</body>
+</html>

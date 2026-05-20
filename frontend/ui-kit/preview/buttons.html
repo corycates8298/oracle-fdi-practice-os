@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="preview-base.css">
+<style>html,body{height:180px;overflow:hidden}</style>
+</head><body>
+<div class="card">
+  <style>
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;font-family:var(--font-sans);font-size:13px;font-weight:500;border-radius:var(--radius-1);border:1px solid transparent;cursor:default;letter-spacing:0}
+    .btn.primary{background:var(--sys-blue);color:#fff;border-color:var(--sys-blue)}
+    .btn.secondary{background:var(--surface-2);color:var(--fg-1);border-color:var(--border-strong)}
+    .btn.ghost{background:transparent;color:var(--fg-2);border-color:var(--border-soft)}
+    .btn.destructive{background:var(--signal-red);color:#fff;border-color:var(--signal-red)}
+    .btn.cert{background:var(--cert-green);color:#fff;border-color:var(--cert-green)}
+    .btn[disabled]{opacity:0.5}
+  </style>
+  <div class="label-eyebrow">Buttons</div>
+  <div class="row wrap" style="gap:8px">
+    <button class="btn primary">Run conformance suite</button>
+    <button class="btn secondary">Generate proof pack</button>
+    <button class="btn ghost">View evidence</button>
+  </div>
+  <div class="row wrap" style="gap:8px">
+    <button class="btn cert">Promote rung</button>
+    <button class="btn destructive">Apply to production</button>
+    <button class="btn primary" disabled>Promote — gate not met</button>
+  </div>
+</div></body></html>

@@ -1,0 +1,305 @@
+/* ───────────────────────────────────────────────────────────────────
+   FDI Practice OS — colors_and_type.css
+   The foundational tokens. Import this anywhere you build with the system.
+   ─────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+:root {
+  /* ── Color: canvas + surfaces ───────────────────────────────── */
+  --canvas:           #070D17;
+  --accent:           #4A8DD8;
+  --surface-1:        #0E1726;
+  --surface-2:        #152032;
+  --surface-3:        #1B2840;
+  --surface-inset:    #0A1220;     /* below-the-fold inset (mono blocks, code) */
+
+  /* ── Color: borders ─────────────────────────────────────────── */
+  --border-strong:    #26334D;
+  --border-soft:      #1A2336;
+  --border-focus:     #4A8DD8;
+
+  /* ── Color: foreground ──────────────────────────────────────── */
+  --fg-1:             #E8ECF2;
+  --fg-2:             #A8B3C7;
+  --fg-3:             #6B7894;
+  --fg-disabled:      #3F4A60;
+  --fg-on-accent:     #FFFFFF;
+
+  /* ── Color: brand + semantic ────────────────────────────────── */
+  --signal-red:       #C8341E;     /* brand accent, critical destructive */
+  --signal-red-tint:  rgba(200, 52, 30, 0.12);
+
+  --cert-green:       #3B9D6E;
+  --cert-green-tint:  rgba(59, 157, 110, 0.14);
+
+  --warn-amber:       #D89A1E;
+  --warn-amber-tint:  rgba(216, 154, 30, 0.14);
+
+  --sys-blue:         #4A8DD8;
+  --sys-blue-tint:    rgba(74, 141, 216, 0.14);
+
+  --negative-violet:  #7A6BD8;
+  --negative-violet-tint: rgba(122, 107, 216, 0.14);
+
+  --demote-rust:      #A85E2E;
+  --demote-rust-tint: rgba(168, 94, 46, 0.14);
+
+  /* ── Color: rung category (used in the readiness ladder) ────── */
+  --rung-static:      #4A8DD8;     /* rungs 0-4: static / simulator proof */
+  --rung-live:        #7A6BD8;     /* rungs 5-8: live OAC proof */
+  --rung-client:      #3B9D6E;     /* rungs 9-11: client-tenant proof */
+  --rung-locked:      #3F4A60;     /* not yet reached */
+
+  /* ── Color: OCI + IDCS semantic tokens ──────────────────────── */
+  --oci-region-bg:        rgba(74, 141, 216, 0.08);
+  --oci-region-border:    rgba(74, 141, 216, 0.30);
+  --idcs-native-color:    #4A8DD8;
+  --idcs-federated-color: #7A6BD8;
+  --credential-fresh:     #3B9D6E;
+  --credential-stale:     #D89A1E;
+  --credential-expired:   #C8341E;
+
+  /* ── Color: execution planes ────────────────────────────────── */
+  --plane-static:         #4A8DD8;     /* PLANE_STATIC — artifacts on disk */
+  --plane-dev:            #3B9D6E;     /* PLANE_DEV — dev OAC / Oracle Free */
+  --plane-prod:           #D89A1E;     /* PLANE_PROD — client production */
+  --plane-fdi-managed:    #A85E2E;     /* PLANE_FDI_MANAGED — read-only Oracle partition */
+
+  /* ── Color: blast-radius severity ───────────────────────────── */
+  --blast-semantic:       #D89A1E;
+  --blast-grants:         #C8341E;
+  --blast-adw-ddl:        #C8341E;
+  --blast-workbook:       #7A6BD8;
+
+  /* ── Color: simulation banner (Living Twin) ─────────────────── */
+  --sim-banner-bg:        rgba(216, 154, 30, 0.14);
+  --sim-banner-border:    #D89A1E;
+
+  /* ── Layout: new component tokens ───────────────────────────── */
+  --idcs-panel-w:         360px;
+  --blast-panel-h:        auto;
+  --chain-block-bg:       var(--surface-inset);
+  --network-indicator-h:  28px;
+
+  /* ── Type families ──────────────────────────────────────────── */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* ── Spacing scale (4px base) ───────────────────────────────── */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+
+  /* ── Radii ──────────────────────────────────────────────────── */
+  --radius-0: 0;
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --radius-3: 6px;
+  --radius-pill: 999px;
+
+  /* ── Borders ────────────────────────────────────────────────── */
+  --border-w: 1px;
+  --border-w-strong: 2px;
+
+  /* ── Elevation (used sparingly — overlays only) ─────────────── */
+  --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.6);
+  --shadow-toast:   0 6px 18px rgba(0, 0, 0, 0.5);
+
+  /* ── Motion ─────────────────────────────────────────────────── */
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --motion-slow: 280ms;
+  --ease-instrument: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ── Layout primitives ──────────────────────────────────────── */
+  --app-bar-h:        56px;
+  --side-rail-w:      240px;
+  --side-rail-w-c:    56px;    /* collapsed */
+  --drawer-w:         480px;
+  --drawer-w-wide:    720px;
+  --content-pad:      24px;
+
+  /* ── Type ramp ──────────────────────────────────────────────── */
+  --type-display:        36px;
+  --type-display-lh:     1.15;
+  --type-display-w:      600;
+  --type-display-tr:     -0.02em;
+
+  --type-h1:             28px;
+  --type-h1-lh:          1.2;
+  --type-h1-w:           600;
+  --type-h1-tr:          -0.015em;
+
+  --type-h2:             20px;
+  --type-h2-lh:          1.3;
+  --type-h2-w:           600;
+  --type-h2-tr:          -0.01em;
+
+  --type-h3:             16px;
+  --type-h3-lh:          1.4;
+  --type-h3-w:           600;
+
+  --type-body:           14px;
+  --type-body-lh:        1.5;
+  --type-body-w:         400;
+
+  --type-body-strong-w:  500;
+
+  --type-meta:           12px;
+  --type-meta-lh:        1.4;
+  --type-meta-tr:        0.01em;
+
+  --type-micro:          11px;
+  --type-micro-lh:       1.3;
+  --type-micro-w:        500;
+  --type-micro-tr:       0.06em;
+
+  --type-mono:           13px;
+  --type-mono-lh:        1.45;
+
+  --type-metric:         32px;
+  --type-metric-lh:      1.1;
+  --type-metric-w:       600;
+  --type-metric-tr:      -0.02em;
+}
+
+/* ── Brief Light theme (for printable proof packs, exports) ─────── */
+[data-theme='light'] {
+  --canvas:           #F3F4F7;
+  --surface-1:        #FFFFFF;
+  --surface-2:        #F7F8FB;
+  --surface-3:        #ECEFF4;
+  --surface-inset:    #EEF1F6;
+
+  --border-strong:    #C8CFDB;
+  --border-soft:      #DDE2EB;
+
+  --fg-1:             #0E1726;
+  --fg-2:             #3D4A63;
+  --fg-3:             #6B7894;
+  --fg-disabled:      #B4BCCC;
+
+  --signal-red-tint:  rgba(200, 52, 30, 0.10);
+  --cert-green-tint:  rgba(59, 157, 110, 0.12);
+  --warn-amber-tint:  rgba(216, 154, 30, 0.16);
+  --sys-blue-tint:    rgba(74, 141, 216, 0.14);
+  --negative-violet-tint: rgba(122, 107, 216, 0.12);
+  --demote-rust-tint: rgba(168, 94, 46, 0.12);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   SEMANTIC STYLE BLOCKS
+   Use these on bare elements, or as @apply-style references on yours.
+   ───────────────────────────────────────────────────────────────── */
+
+html, body {
+  background: var(--canvas);
+  color: var(--fg-1);
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  line-height: var(--type-body-lh);
+  font-feature-settings: "ss01" 1, "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, .h1 {
+  font-size: var(--type-h1);
+  line-height: var(--type-h1-lh);
+  font-weight: var(--type-h1-w);
+  letter-spacing: var(--type-h1-tr);
+  margin: 0;
+  color: var(--fg-1);
+}
+h2, .h2 {
+  font-size: var(--type-h2);
+  line-height: var(--type-h2-lh);
+  font-weight: var(--type-h2-w);
+  letter-spacing: var(--type-h2-tr);
+  margin: 0;
+  color: var(--fg-1);
+}
+h3, .h3 {
+  font-size: var(--type-h3);
+  line-height: var(--type-h3-lh);
+  font-weight: var(--type-h3-w);
+  margin: 0;
+  color: var(--fg-1);
+}
+.display {
+  font-size: var(--type-display);
+  line-height: var(--type-display-lh);
+  font-weight: var(--type-display-w);
+  letter-spacing: var(--type-display-tr);
+}
+p, .body { margin: 0; }
+.body-strong { font-weight: var(--type-body-strong-w); }
+.meta {
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-lh);
+  letter-spacing: var(--type-meta-tr);
+  color: var(--fg-3);
+}
+.micro {
+  font-size: var(--type-micro);
+  line-height: var(--type-micro-lh);
+  font-weight: var(--type-micro-w);
+  letter-spacing: var(--type-micro-tr);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.mono, code, kbd, pre {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono);
+  line-height: var(--type-mono-lh);
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+.metric {
+  font-family: var(--font-sans);
+  font-size: var(--type-metric);
+  line-height: var(--type-metric-lh);
+  font-weight: var(--type-metric-w);
+  letter-spacing: var(--type-metric-tr);
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* tabular numerics on all tables by default */
+table { font-feature-settings: "tnum" 1; }
+
+/* selection — restrained, no flair */
+::selection {
+  background: var(--sys-blue-tint);
+  color: var(--fg-1);
+}
+
+/* focus — keyboard only */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--sys-blue);
+  outline-offset: 1px;
+  border-radius: var(--radius-1);
+}
+
+/* base reset */
+* { box-sizing: border-box; }
+button { font-family: inherit; }
+a { color: var(--sys-blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* reduced motion: opacity-only transitions */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
